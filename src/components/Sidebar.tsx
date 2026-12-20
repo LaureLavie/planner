@@ -66,7 +66,7 @@ export function Sidebar() {
       title: "Au fil de la lune",
       links: [
         { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
-        { key: "analyse", href: "/lune/analyse/", label: "Mes projets", icon: BarChart3, match: (p) => p.startsWith("/lune/analyse") },
+        { key: "analyse", href: "/projects/", label: "Mes projets", icon: BarChart3, match: (p) => p.startsWith("/projects") },
         { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
       ],
     },
