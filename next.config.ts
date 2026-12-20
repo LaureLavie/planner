@@ -1,16 +1,13 @@
 import type { NextConfig } from "next";
 
+const repoName = process.env.GITHUB_PAGES === "true" ? "/planner" : "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  output: "export",
+  basePath: repoName,
+  assetPrefix: repoName ? `${repoName}/` : undefined,
+  images: {
+    unoptimized: true,
   },
 };
 
