@@ -92,9 +92,7 @@ export default function YearPage() {
               </li>
             ))}
           </ul>
-          <p className="text-body-sm text-on-surface-variant">
-            Alsace-Moselle (info) : {yo.feries_locaux_alsace_moselle.map((f) => `${f.nom} ${fmtFull(f.date).slice(0, 5)}`).join(" · ")}
-          </p>
+          
         </Card>
 
         <Card className="flex flex-col gap-gutter-sm">

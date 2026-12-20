@@ -4,13 +4,13 @@ import { OwnerInput } from "@/components/OwnerInput";
 import { Card, PageTitle, Pill, Plate } from "@/components/ui";
 import { IMAGES, planner } from "@/lib/planner";
 
-export const metadata: Metadata = { title: "Couverture" };
+export const metadata: Metadata = { title: "Accueil" };
 
 export default function CoverPage() {
   const { cover } = planner;
   return (
     <>
-      <PageTitle title="Agenda Planner" kicker="Page 1 · Carnet 2027" badge="2027" />
+      <PageTitle title="Accueil" kicker="Page 1 · Carnet 2027" badge="2027" />
       <div className="grid items-stretch gap-gutter-xl lg:grid-cols-2">
         <Card className="flex flex-col gap-gutter-md">
           <Plate src={IMAGES.cover} alt="Couverture Agenda 2027" />
@@ -33,7 +33,7 @@ export default function CoverPage() {
           <div className="flex flex-col gap-gutter-sm">
             <h2 className="font-display text-headline-lg text-on-surface">Quatrième de couverture</h2>
             <p className="text-body-md text-on-surface-variant">
-              Un carnet pour avancer au rythme de la lune : semaines ISO 8601, jours fériés, phases lunaires à l&apos;heure de Paris.
+              Un carnet pour avancer au rythme de la lune : semaines, jours fériés, phases lunaires.
             </p>
             <div className="flex flex-wrap gap-gutter-sm pt-gutter-sm">
               <Link href="/" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">

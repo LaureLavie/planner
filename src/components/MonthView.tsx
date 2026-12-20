@@ -28,7 +28,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
           {(
             [
               ["calendar", "Grille & Objectifs"],
-              ["cover", `Garde illustrée (p. ${m.pages.garde})`],
+              ["cover", `MoodBoard (p. ${m.pages.garde})`],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -82,7 +82,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
               </blockquote>
             </Card>
             <Card className="flex flex-col gap-gutter-sm">
-              <h4 className="font-sans text-title-md text-on-surface">Palette du mois</h4>
+              <h4 className="font-sans text-title-md text-on-surface">Intentions</h4>
               <div className="flex flex-wrap gap-gutter-sm">
                 {cp.palette.map((c) => (
                   <div key={c.hex} className="flex items-center gap-gutter-xs">

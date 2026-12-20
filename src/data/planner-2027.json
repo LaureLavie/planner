@@ -771,13 +771,13 @@
   ],
   "cover": {
     "page": 1,
-    "titre": "2027",
-    "sous_titre": "Planificateur & bullet journal — au fil de la lune",
-    "concept_visuel": "Grande lune pleine à l'aquarelle au centre ; forêt de sapins en bas ; silhouette de guérisseuse bienveillante entourée d'un cerf, d'une chouette, d'un renard et d'un lièvre ; herbes médicinales (achillée, camomille, millepertuis, sauge) en couronne.",
+    "titre": "Bienvenue au fil de la lune.",
+    "sous_titre": "Pose ton café, tu es au bon endroit.",
+    "concept_visuel": "J’ai imaginé ce planner comme un refuge entre l’agenda pratique et le cahier de traverse : les repères utiles de l’année, la couleur des saisons, l’écoute des cycles et la liberté de revenir écrire quand tu veux.",
     "mentions": [
-      "Semaines ISO 8601 (lundi)",
-      "Jours fériés France métropolitaine",
-      "Phases de lune — heure de Paris",
+      "Semaines",
+      "Jours fériés",
+      "Phases de lune ",
       "Ce carnet appartient à : ________"
     ]
   },
@@ -792,8 +792,8 @@
           1,
           2
         ],
-        "ambiance": "nuit étoilée, givre, bougies ; loup, lièvre blanc, chouette",
-        "palette": "bleus nuit, argent, blanc lune, touches d'or"
+        "ambiance": "L’hiver n’est pas un arrêt, c’est une veille. Sous les bleus nuit, l’argent et l’éclat discret d’une bougie, le carnet resserre l’horizon autour de l’essentiel : poser une intention, traverser le froid avec lucidité et guetter le retour de la lumière. Un temps pour trier, protéger ses forces et écouter ce qui tient encore debout quand tout semble immobile.",
+        "palette": "Lune du Loup, Lune de Neige et Lune Froide"
       },
       {
         "nom": "Printemps",
@@ -802,8 +802,8 @@
           4,
           5
         ],
-        "ambiance": "éveil de la sève, cerisiers, primevères ; hérisson, rouge-gorge, abeilles",
-        "palette": "verts tendres, rose cerisier, jaune pâle, lilas"
+        "ambiance": "éLe printemps ouvre les vannes sans demander la permission. Entre sève qui monte, bourgeons têtus et premiers allers-retours du quotidien, ces pages accompagnent l’élan : tester une idée, accepter l’imparfait, remettre du mouvement dans les projets. C’est la saison des promesses fragiles qu’on arrose un peu chaque semaine.",
+        "palette": "Lune du Ver, Lune Rose et Lune des Fleurs"
       },
       {
         "nom": "Été",
@@ -812,8 +812,8 @@
           7,
           8
         ],
-        "ambiance": "clairières dorées, étangs, lucioles ; biche, cerf, renard",
-        "palette": "bleu lagon, sable, corail, lavande, or"
+        "ambiance": "L’été élargit la respiration et allonge les jours. Les repères se font plus souples, l’attention se déplace vers l’élan vital, les rencontres et l’espace — jusqu’au frisson d’une éclipse partielle qui rappelle que même au cœur de la clarté, le ciel garde ses contrastes. Un chapitre pour rayonner à son rythme, sans tout vouloir verrouiller.",
+        "palette": "Lune de Fraise, Lune du Cerf et Lune de l’Esturgeon"
       },
       {
         "nom": "Automne",
@@ -822,8 +822,8 @@
           10,
           11
         ],
-        "ambiance": "récolte, brume, feuilles rousses ; écureuil, chouette, castor",
-        "palette": "ambre, rouille, mousse, bordeaux doux, brume"
+        "ambiance": "L’automne fait l’inventaire de ce qui a vraiment mûri. Sous l’ambre, la mousse et la brume, le planner invite à garder les acquis, alléger ce qui pèse et bâtir des abris durables — dans les agendas comme dans la tête. C’est le passage idéal pour récolter sans culpabilité et préparer le terrain du prochain cycle.",
+        "palette": "Lune de la Récolte, Lune du Chasseur et Lune du Castor"
       }
     ],
     "feries": [
@@ -904,19 +904,7 @@
         "jour": "Samedi",
         "tombe_le_weekend": true
       }
-    ],
-    "feries_locaux_alsace_moselle": [
-      {
-        "date": "2027-03-26",
-        "nom": "Vendredi saint",
-        "jour": "Vendredi"
-      },
-      {
-        "date": "2027-12-26",
-        "nom": "Saint-Étienne",
-        "jour": "Dimanche"
-      }
-    ],
+    ],    
     "changements_heure": [
       {
         "date": "2027-03-28",
@@ -996,20 +984,8 @@
         "energie": "Renouveau calme : poser le cap de l'année",
         "palette": [
           {
-            "nom": "Nuit d'hiver",
+            "nom": "Cap & fondations : poser les grandes intentions des douze mois à venir et choisir ce qui mérite vraiment ton énergie cette année.",
             "hex": "#1F2A44"
-          },
-          {
-            "nom": "Brume bleue",
-            "hex": "#A9B8D0"
-          },
-          {
-            "nom": "Blanc lune",
-            "hex": "#F4F1EA"
-          },
-          {
-            "nom": "Argent",
-            "hex": "#C9CED6"
           }
         ],
         "illustration_foret_animaux": "loup gris et sapins givrés sous une pleine lune",
@@ -1026,7 +1002,7 @@
           "id": "Q12",
           "text": "Un voyage de mille lieues commence toujours par un premier pas.",
           "auteur": "Lao Tseu",
-          "source": "Tao Te King, ch. 64 — traductions variables",
+          "source": "Tao Te King, ch. 64",
           "statut": "attestee"
         }
       },
@@ -1380,20 +1356,8 @@
         "energie": "Repli bienveillant : prendre soin de soi",
         "palette": [
           {
-            "nom": "Rose poudré",
+            "nom": "Ménager ses forces : ralentir volontairement, simplifier une habitude qui épuise et protéger ton temps de repos.",
             "hex": "#E8C9D1"
-          },
-          {
-            "nom": "Gris perle",
-            "hex": "#D9DEE5"
-          },
-          {
-            "nom": "Bleu glacier",
-            "hex": "#B7CAD9"
-          },
-          {
-            "nom": "Prune douce",
-            "hex": "#6B4E71"
           }
         ],
         "illustration_foret_animaux": "lièvre blanc et perce-neige dans la neige",
@@ -1758,20 +1722,8 @@
         "energie": "Réveil de la sève, premiers élans",
         "palette": [
           {
-            "nom": "Vert tendre",
+            "nom": "Remise en mouvement : lancer un premier petit pas concret sur un projet en sommeil, sans attendre que tout soit parfait.",
             "hex": "#C5DDB4"
-          },
-          {
-            "nom": "Jaune pâle",
-            "hex": "#F2E8B0"
-          },
-          {
-            "nom": "Bleu ciel",
-            "hex": "#BFD9E6"
-          },
-          {
-            "nom": "Terre",
-            "hex": "#8C6E57"
           }
         ],
         "illustration_foret_animaux": "hérisson sortant de sa litière de feuilles, jonquilles et primevères",
@@ -2198,20 +2150,8 @@
         "energie": "Croissance et créativité",
         "palette": [
           {
-            "nom": "Rose cerisier",
+            "nom": "Nourrir l’élan : consacrer du temps régulier à ce qui commence à pousser et faire place à une nouveauté qui t’anime.",
             "hex": "#F2C6D0"
-          },
-          {
-            "nom": "Vert nouveau",
-            "hex": "#A8D5A2"
-          },
-          {
-            "nom": "Lilas",
-            "hex": "#CDB8E2"
-          },
-          {
-            "nom": "Crème",
-            "hex": "#FBF4E9"
           }
         ],
         "illustration_foret_animaux": "rouge-gorge sur une branche de cerisier en fleurs",
@@ -2228,7 +2168,7 @@
           "id": "Q24",
           "text": "La joie est le passage de l'homme d'une moindre à une plus grande perfection.",
           "auteur": "Baruch Spinoza",
-          "source": "Éthique, III — trad. approx. Appuhn",
+          "source": "Éthique, III",
           "statut": "attestee"
         }
       },
@@ -2597,21 +2537,9 @@
         "lune_traditionnelle": "Lune des Fleurs",
         "mot_cle": "Floraison",
         "energie": "Épanouissement et liens aux autres",
-        "palette": [
+        "palette": [          
           {
-            "nom": "Muguet",
-            "hex": "#F7F5EE"
-          },
-          {
-            "nom": "Vert prairie",
-            "hex": "#8FBF7F"
-          },
-          {
-            "nom": "Jaune beurre",
-            "hex": "#F3D98B"
-          },
-          {
-            "nom": "Bleu myosotis",
+            "nom": "Déployer & partager : montrer ce que tu crées, t’autoriser à prendre de la place et célébrer une avancée déjà visible.",
             "hex": "#9DB9E0"
           }
         ],
@@ -2629,7 +2557,7 @@
           "id": "Q16",
           "text": "Ce qui compte n'est pas ce que l'on regarde, mais ce que l'on voit.",
           "auteur": "Henry David Thoreau",
-          "source": "Journal, 5 août 1851 — trad. libre",
+          "source": "Journal, 5 août 1851",
           "statut": "attestee"
         }
       },
@@ -3113,20 +3041,8 @@
         "energie": "Pleine lumière, énergie solaire",
         "palette": [
           {
-            "nom": "Fraise douce",
-            "hex": "#F0A5A5"
-          },
-          {
-            "nom": "Vert feuille",
-            "hex": "#6FA77C"
-          },
-          {
-            "nom": "Or tendre",
-            "hex": "#F2D48B"
-          },
-          {
-            "nom": "Ciel d'été",
-            "hex": "#BBD8EA"
+            "nom": "Alignement estival : alléger l’emploi du temps pour garder ce qui t’apporte de la joie et profiter pleinement de la lumière.",
+            "hex": "#F0A5A5"          
           }
         ],
         "illustration_foret_animaux": "biche et faon dans une clairière dorée",
@@ -3143,7 +3059,7 @@
           "id": "Q15",
           "text": "Nous sommes faits de poussière d'étoiles.",
           "auteur": "Carl Sagan",
-          "source": "Cosmos, 1980 (« star-stuff ») — trad. libre",
+          "source": "Cosmos, 1980 (« star-stuff »)",
           "statut": "attestee"
         }
       },
@@ -3523,20 +3439,8 @@
         "energie": "Élan, aventure, lâcher-prise",
         "palette": [
           {
-            "nom": "Bleu lagon",
+            "nom": "Sortir du cadre : s’accorder de vraies respirations hors routine et écouter ce dont tu as besoin, sans obligation de productivité.",
             "hex": "#8EC9D1"
-          },
-          {
-            "nom": "Sable",
-            "hex": "#F0DDB8"
-          },
-          {
-            "nom": "Vert sauge",
-            "hex": "#9DB89A"
-          },
-          {
-            "nom": "Corail",
-            "hex": "#F1A38B"
           }
         ],
         "illustration_foret_animaux": "cerf majestueux et libellules au bord d'un étang",
@@ -3553,7 +3457,7 @@
           "id": "Q17",
           "text": "Les montagnes m'appellent et je dois partir.",
           "auteur": "John Muir",
-          "source": "lettre à sa sœur, 1873 — trad. libre",
+          "source": "lettre à sa sœur, 1873",
           "statut": "attestee"
         }
       },
@@ -3914,20 +3818,8 @@
         "energie": "Lenteur, gratitude, maturité",
         "palette": [
           {
-            "nom": "Doré",
+            "nom": "Reconnaître le déjà-là : faire le point sur tout ce qui a fleuri depuis janvier et savourer les fruits de tes efforts.",
             "hex": "#E5B96B"
-          },
-          {
-            "nom": "Lavande",
-            "hex": "#B9A6D6"
-          },
-          {
-            "nom": "Olive",
-            "hex": "#8E9A5B"
-          },
-          {
-            "nom": "Crépuscule",
-            "hex": "#F3C9A5"
           }
         ],
         "illustration_foret_animaux": "renard roux et lucioles au crépuscule, champs de blé et de lavande",
@@ -3944,7 +3836,7 @@
           "id": "Q13",
           "text": "Le papillon compte les moments, non les mois, et il a assez de temps.",
           "auteur": "Rabindranath Tagore",
-          "source": "Stray Birds, 1916 — trad. libre",
+          "source": "Stray Birds, 1916",
           "statut": "attestee"
         }
       },
@@ -4370,21 +4262,10 @@
         "mot_cle": "Équilibre",
         "energie": "Recentrage, nouvelle routine de rentrée",
         "palette": [
+          
           {
-            "nom": "Ambre",
-            "hex": "#D99A4E"
-          },
-          {
-            "nom": "Vert mousse",
-            "hex": "#7C8F5C"
-          },
-          {
-            "nom": "Bordeaux doux",
+            "nom": "Réajuster le rythme : trier les priorités de la rentrée pour installer une organisation soutenable entre projets, foyer et temps pour soi.",
             "hex": "#A65E5E"
-          },
-          {
-            "nom": "Crème",
-            "hex": "#F6ECD9"
           }
         ],
         "illustration_foret_animaux": "écureuil, glands et mûres",
@@ -4401,7 +4282,7 @@
           "id": "Q01",
           "text": "La vie, c'est comme une bicyclette : il faut avancer pour garder l'équilibre.",
           "auteur": "Albert Einstein",
-          "source": "lettre à son fils Eduard, 5 février 1930 — trad. libre",
+          "source": "lettre à son fils Eduard, 5 février 1930",
           "statut": "attestee"
         }
       },
@@ -4755,20 +4636,8 @@
         "energie": "Transformation : laisser tomber ce qui a fait son temps",
         "palette": [
           {
-            "nom": "Rouille",
+            "nom": "Faire de la place : clore un dossier ou une habitude qui ne te ressemble plus et accepter de laisser tomber ce qui pèse.",
             "hex": "#B9623B"
-          },
-          {
-            "nom": "Ocre",
-            "hex": "#D9A441"
-          },
-          {
-            "nom": "Écorce",
-            "hex": "#6E4B3A"
-          },
-          {
-            "nom": "Brume",
-            "hex": "#D8D2C4"
           }
         ],
         "illustration_foret_animaux": "chouette hulotte, champignons et feuilles rousses",
@@ -5158,20 +5027,8 @@
         "energie": "Intériorité : bâtir son refuge",
         "palette": [
           {
-            "nom": "Brume",
+            "nom": "Ancrer & consolider : renforcer ce qui tient chaud — ton lieu de vie, tes repères, tes liens essentiels — avant le cœur de l’hiver.",
             "hex": "#A9ADB5"
-          },
-          {
-            "nom": "Ardoise",
-            "hex": "#5F7186"
-          },
-          {
-            "nom": "Vieux rose",
-            "hex": "#C69C9C"
-          },
-          {
-            "nom": "Mousse",
-            "hex": "#8A9A7E"
           }
         ],
         "illustration_foret_animaux": "castor et loutre au bord d'une rivière brumeuse",
@@ -5188,7 +5045,7 @@
           "id": "Q04",
           "text": "Le plus beau sentiment que l'on puisse éprouver est celui du mystère.",
           "auteur": "Albert Einstein",
-          "source": "Comment je vois le monde, 1930 — trad. libre",
+          "source": "Comment je vois le monde, 1930",
           "statut": "attestee"
         }
       },
@@ -5574,20 +5431,8 @@
         "energie": "Bilan, gratitude, retour de la lumière (solstice)",
         "palette": [
           {
-            "nom": "Minuit",
+            "nom": "Clore avec gratitude : dresser un bilan honnête et bienveillant de l’année écoulée, puis préparer doucement le passage vers 2028.",
             "hex": "#1B2340"
-          },
-          {
-            "nom": "Or étoilé",
-            "hex": "#E3C77A"
-          },
-          {
-            "nom": "Sapin",
-            "hex": "#2F5D50"
-          },
-          {
-            "nom": "Neige",
-            "hex": "#F5F5F0"
           }
         ],
         "illustration_foret_animaux": "renard roux et chouette effraie sous les étoiles, sapins illuminés",
@@ -5604,7 +5449,7 @@
           "id": "Q14",
           "text": "Il faut porter en soi un chaos pour enfanter une étoile dansante.",
           "auteur": "Friedrich Nietzsche",
-          "source": "Ainsi parlait Zarathoustra, 1883 — trad. libre",
+          "source": "Ainsi parlait Zarathoustra, 1883",
           "statut": "attestee"
         }
       },

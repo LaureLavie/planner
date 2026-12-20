@@ -55,10 +55,10 @@ export function Sidebar() {
     {
       title: "Carnet",
       links: [
-        { key: "cover", href: "/couverture/", label: "Couverture & Dos", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
-        { key: "year", href: "/", label: "Vue annuelle 2027", icon: LayoutGrid, match: (p) => p === "/" },
+        { key: "home", href: "/accueil/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/accueil") },
+        { key: "year", href: "/", label: "Année 2027", icon: LayoutGrid, match: (p) => p === "/" },
         { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") },
-        { key: "week", href: weekHref, label: "Semaine ISO", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
+        { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
         { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
       ],
     },
@@ -176,7 +176,7 @@ export function Sidebar() {
             <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.pages_total} pages</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="font-sans text-body-sm text-on-surface-variant">Semaines ISO</span>
+            <span className="font-sans text-body-sm text-on-surface-variant">Semaines</span>
             <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.semaines_iso_uniques} uniques</span>
           </div>
           <div className="flex gap-gutter-xs pt-gutter-xs" data-no-print>
@@ -192,7 +192,7 @@ export function Sidebar() {
               onClick={() => fileRef.current?.click()}
               className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
             >
-              <Upload size={14} /> Restaurer
+              <Upload size={14} /> Exporter
             </button>
             <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
           </div>
