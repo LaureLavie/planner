@@ -9,7 +9,7 @@ export default function NotesPage() {
   const ns = planner.notes_section;
   return (
     <>
-      <PageTitle title="Notes & Collections" kicker="Pages 88–98 · Bullet Journal" badge="p. 88–98" />
+      <PageTitle title="Notes & Collections" kicker="Journal" badge="Mes Notes Personnelles" />
       <NotesView plan={ns.plan} freePages={ns.pages.notes_free} quotes={planner.quotes_bank} />
     </>
   );

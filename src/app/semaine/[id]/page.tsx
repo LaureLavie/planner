@@ -27,7 +27,7 @@ export default async function WeekPage({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <PageTitle title={`Semaine ${week.label} · ${month.nom}`} kicker={`Page ${week.page} · ${month.saison_visuelle}`} badge={week.iso_week_id}>
+      <PageTitle title={`Semaine ${week.label} · ${month.nom}`} kicker={`${month.saison_visuelle}`} badge={week.iso_week_id}>
         <PrevNext
           prev={prev && { href: `/semaine/${weekToSlug(prev.occurrence_id)}/`, label: `Semaine ${prev.label}` }}
           next={next && { href: `/semaine/${weekToSlug(next.occurrence_id)}/`, label: `Semaine ${next.label}` }}

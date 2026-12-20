@@ -10,7 +10,7 @@ export default function CoverPage() {
   const { cover } = planner;
   return (
     <>
-      <PageTitle title="Couverture & Quatrième" kicker="Page 1 · Carnet 2027" badge="2027" />
+      <PageTitle title="Couverture & Quatrième" kicker="Carnet 2027" badge="2027" />
       <div className="grid items-stretch gap-gutter-xl lg:grid-cols-2">
         <Card className="flex flex-col gap-gutter-md">
           <Plate src={IMAGES.cover} alt="Couverture Agenda 2027" />
