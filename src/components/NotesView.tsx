@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Card, Mono } from "./ui";
-import { usePlanner } from "@/lib/store";
+import { uid, usePlanner } from "@/lib/store";
 import type { Quote } from "@/lib/types";
 
 type Tab = "index" | "free" | "collections";
@@ -105,6 +105,12 @@ function Collection({ id, title }: { id: string; title: string }) {
   const { state, update } = usePlanner();
   const [draft, setDraft] = useState("");
   const items = state.collections[id] ?? [];
+  const addItem = () => {
+    const text = draft.trim();
+    if (!text) return;
+    update((s) => void (s.collections[id] = [...(s.collections[id] ?? []), { id: uid(), text, done: false }]));
+    setDraft("");
+  };
 
   return (
     <Card className="flex flex-col gap-gutter-md">
@@ -125,14 +131,11 @@ function Collection({ id, title }: { id: string; title: string }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          const text = draft.trim();
-          if (!text) return;
-          update((s) => void (s.collections[id] = [...(s.collections[id] ?? []), { id: crypto.randomUUID(), text, done: false }]));
-          setDraft("");
+          addItem();
         }}
         className="flex items-center gap-gutter-sm"
       >
-        <input type="text" placeholder="Nouvel élément…" value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <input type="text" placeholder="Nouvel élément…" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={addItem} />
         <button type="submit" className="rounded-cell bg-primary px-gutter-md py-gutter-xs font-sans text-label-lg text-on-primary hover:bg-primary-container">
           Ajouter
         </button>

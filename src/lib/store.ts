@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
+import type { KeyDate } from "./types";
 
 export interface Task {
   text: string;
@@ -15,6 +16,26 @@ export interface WeekData {
   goals: string;
   notes: string;
 }
+export interface ProjectData {
+  title: string;
+  deadline: string;
+  objective: string;
+  steps: { text: string; done: boolean }[]; // 10 étapes
+  resources: string[]; // 5 lignes
+  review: string; // suivi & bilan
+}
+
+export const emptyProject = (): ProjectData => ({
+  title: "",
+  deadline: "",
+  objective: "",
+  steps: Array.from({ length: 10 }, () => ({ text: "", done: false })),
+  resources: ["", "", "", "", ""],
+  review: "",
+});
+
+export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
 export interface JournalEntry {
   mood?: string;
   intention?: string;
@@ -37,6 +58,8 @@ export interface PlannerState {
   collections: Record<string, CollectionItem[]>;
   journal: Record<string, JournalEntry>;
   moonIntentions: Record<string, string>;
+  projects: Record<string, ProjectData>;
+  events: KeyDate[];
 }
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
@@ -63,6 +86,8 @@ const DEFAULT_STATE: PlannerState = {
   },
   journal: {},
   moonIntentions: {},
+  projects: {},
+  events: [],
 };
 
 let cache: PlannerState | null = null;
@@ -125,4 +150,19 @@ export function exportState(): string {
 export function importState(json: string) {
   const parsed = JSON.parse(json);
   commit({ ...DEFAULT_STATE, ...parsed });
+}
+
+/**
+ * Enregistre immédiatement tout ce qui est écrit dans le navigateur, puis relit pour vérifier.
+ * (Chaque frappe est déjà enregistrée automatiquement ; ceci donne la certitude à l'utilisatrice.)
+ */
+export function saveNow(): { ok: boolean; time: string; chars: number } {
+  const time = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  try {
+    const json = JSON.stringify(getSnapshot());
+    window.localStorage.setItem(STORAGE_KEY, json);
+    return { ok: window.localStorage.getItem(STORAGE_KEY) === json, time, chars: json.length };
+  } catch {
+    return { ok: false, time, chars: 0 };
+  }
 }

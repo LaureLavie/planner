@@ -4,6 +4,7 @@ import { useState } from "react";
 import { X, Plus } from "lucide-react";
 import { MoonIcon } from "./MoonIcon";
 import { Card, Mono, Pill } from "./ui";
+import { eventLabel, eventsOn } from "@/lib/events";
 import { usePlanner } from "@/lib/store";
 import type { Quote, Week } from "@/lib/types";
 
@@ -105,8 +106,10 @@ function DayCard({ day }: { day: Week["days"][number] }) {
   const [draft, setDraft] = useState("");
   const tasks = state.dayTasks[day.date] ?? [];
 
-  const add = (e: React.FormEvent) => {
-    e.preventDefault();
+  const keyDates = eventsOn(state.events, day.date);
+
+  const add = (e?: React.FormEvent) => {
+    e?.preventDefault();
     const text = draft.trim();
     if (!text) return;
     update((s) => void (s.dayTasks[day.date] = [...(s.dayTasks[day.date] ?? []), { text, done: false }]));
@@ -140,6 +143,17 @@ function DayCard({ day }: { day: Week["days"][number] }) {
         </div>
       )}
 
+      {keyDates.length > 0 && (
+        <div className="flex flex-wrap gap-gutter-xs">
+          {keyDates.map((ev) => (
+            <Pill key={ev.id} tone={ev.kind === "anniversaire" ? "tertiary" : ev.kind === "rendez-vous" ? "primary" : "secondary"}>
+              {ev.kind === "anniversaire" ? "🎂 " : ev.kind === "rendez-vous" ? "📅 " : "🔔 "}
+              {eventLabel(ev)}
+            </Pill>
+          ))}
+        </div>
+      )}
+
       <div className="flex flex-1 flex-col">
         {tasks.length === 0 && <p className="text-body-sm italic text-on-surface-variant">Aucune tâche planifiée</p>}
         {tasks.map((t, idx) => (
@@ -165,7 +179,7 @@ function DayCard({ day }: { day: Week["days"][number] }) {
       </div>
 
       <form onSubmit={add} className="flex items-center gap-gutter-xs pt-gutter-xs">
-        <input type="text" aria-label={`Ajouter une tâche le ${day.date_fr}`} placeholder="Ajouter…" value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <input type="text" aria-label={`Ajouter une tâche le ${day.date_fr}`} placeholder="Ajouter…" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => add()} />
         <button
           type="submit"
           aria-label="Ajouter"

@@ -191,6 +191,7 @@
   }
   input[type="text"],
   input[type="date"],
+  input[type="time"],
   input[type="number"],
   textarea,
   select {
@@ -242,13 +243,35 @@
   }
 }
 
-/* Impression : on ne garde que le contenu du feuillet */
+/* Impression / export PDF : on ne garde que le feuillet, en A4 */
+@page {
+  size: A4;
+  margin: 12mm;
+}
 @media print {
   aside,
   [data-no-print] {
     display: none !important;
   }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   body {
-    background: #fff;
+    background: var(--c-surface);
+  }
+  main {
+    padding: 0 !important;
+  }
+  .page-enter {
+    animation: none;
+  }
+  article,
+  section,
+  blockquote {
+    break-inside: avoid;
+  }
+  textarea {
+    resize: none;
   }
 }

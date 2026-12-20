@@ -4,13 +4,13 @@ import { OwnerInput } from "@/components/OwnerInput";
 import { Card, PageTitle, Pill, Plate } from "@/components/ui";
 import { IMAGES, planner } from "@/lib/planner";
 
-export const metadata: Metadata = { title: "Couverture" };
+export const metadata: Metadata = { title: "Accueil" };
 
 export default function CoverPage() {
   const { cover } = planner;
   return (
     <>
-      <PageTitle title="Couverture & Quatrième" kicker="Carnet 2027" badge="2027" />
+      <PageTitle title="Accueil" kicker="Carnet 2027" badge="2027" />
       <div className="grid items-stretch gap-gutter-xl lg:grid-cols-2">
         <Card className="flex flex-col gap-gutter-md">
           <Plate src={IMAGES.cover} alt="Couverture Agenda 2027" />
@@ -25,6 +25,11 @@ export default function CoverPage() {
               ))}
             </div>
             <OwnerInput />
+            <div className="pt-gutter-sm">
+              <Link href="/" className="inline-flex rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
+                Voir mon Agenda
+              </Link>
+            </div>
           </div>
         </Card>
 
@@ -36,8 +41,8 @@ export default function CoverPage() {
               Un carnet pour avancer au rythme de la lune : semaines , jours fériés, phases lunaires.
             </p>
             <div className="flex flex-wrap gap-gutter-sm pt-gutter-sm">
-              <Link href="/projects" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
-                Voir Mes Projets
+              <Link href="/projects/" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
+                Mes Projets
               </Link>
             </div>
           </div>

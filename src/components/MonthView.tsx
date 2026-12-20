@@ -5,6 +5,8 @@ import { MoonIcon } from "./MoonIcon";
 import { SafeImg } from "./SafeImg";
 import { Card, Mono, Pill, Plate } from "./ui";
 import { IMAGES, fmtFull, fmtShort, weekToSlug } from "@/lib/planner";
+import { EventForm } from "./EventForm";
+import { eventsOn, eventLabel } from "@/lib/events";
 import { usePlanner } from "@/lib/store";
 import type { Month } from "@/lib/types";
 
@@ -16,6 +18,10 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
   const img = IMAGES.month(m.index);
   const phases = m.month_page.phases_lune;
   const cp = m.cover_page;
+  const monthEvents = m.month_page.grille
+    .flatMap((row) => row.cells)
+    .filter((c) => c.dans_mois)
+    .flatMap((c) => eventsOn(state.events, c.date).map((e) => ({ e, date: c.date })));
 
   return (
     <>
@@ -125,6 +131,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
                     const pont = cell.marques.includes("pont");
                     const moon = phases.find((p) => p.date === cell.date);
                     const tasks = state.dayTasks[cell.date] ?? [];
+                    const evs = cell.dans_mois ? eventsOn(state.events, cell.date) : [];
                     const done = tasks.filter((t) => t.done).length;
                     const bg = !cell.dans_mois
                       ? "bg-surface-container text-on-surface-variant opacity-55"
@@ -148,6 +155,12 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
                         <div className="flex flex-wrap gap-gutter-xs">
                           {holiday && <span className="font-sans text-label-sm">Férié</span>}
                           {pont && <span className="font-sans text-label-sm text-tertiary">Pont</span>}
+                          {evs.length > 0 && (
+                            <span className="max-w-full truncate font-sans text-label-sm text-secondary" title={evs.map(eventLabel).join(" · ")}>
+                              ● {evs[0].title}
+                              {evs.length > 1 ? ` +${evs.length - 1}` : ""}
+                            </span>
+                          )}
                           {tasks.length > 0 && (
                             <Mono className="text-primary">
                               {done}/{tasks.length}
@@ -202,6 +215,26 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
                   </div>
                 ))
               )}
+            </Card>
+
+            <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
+              <h4 className="font-sans text-title-md text-on-surface">Mes dates clés</h4>
+              {monthEvents.length === 0 ? (
+                <p className="text-body-sm text-on-surface-variant">Aucun anniversaire ni rendez-vous ce mois-ci.</p>
+              ) : (
+                monthEvents.map(({ e, date }) => (
+                  <div key={e.id + date} className="flex items-start justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0">
+                    <Mono className="shrink-0 text-secondary">{fmtShort(date)}</Mono>
+                    <span className="text-right text-body-sm text-on-surface">{eventLabel(e)}</span>
+                  </div>
+                ))
+              )}
+              <details data-no-print className="pt-gutter-xs">
+                <summary className="cursor-pointer font-sans text-label-lg text-primary">+ Ajouter une date clé</summary>
+                <div className="pt-gutter-sm">
+                  <EventForm defaultDate={m.debut} />
+                </div>
+              </details>
             </Card>
 
             <Card className="flex flex-col gap-gutter-sm !p-gutter-md">

@@ -9,6 +9,17 @@ export interface MoonPhase {
   heure_locale: string;
 }
 
+export type EventKind = "anniversaire" | "rendez-vous" | "rappel";
+
+export interface KeyDate {
+  id: string;
+  date: string; // YYYY-MM-DD (2027)
+  title: string;
+  kind: EventKind;
+  time?: string; // HH:MM, facultatif
+  yearly: boolean; // revient chaque année (anniversaires)
+}
+
 export interface Quote {
   id: string;
   text: string;

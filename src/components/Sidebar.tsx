@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   CalendarDays,
@@ -14,12 +14,15 @@ import {
   NotebookPen,
   PenLine,
   Sun,
-  BarChart3,
-  Upload,
+  CalendarHeart,
+  FileDown,
+  FolderKanban,
+  Check,
+  TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
 import { months, planner, weekToSlug, weeks, currentWeekSlug } from "@/lib/planner";
-import { exportState, importState, usePlanner } from "@/lib/store";
+import { exportState, saveNow, usePlanner } from "@/lib/store";
 
 interface NavItem {
   key: string;
@@ -35,7 +38,7 @@ export function Sidebar() {
   const [weekHref, setWeekHref] = useState(`/semaine/${weekToSlug(weeks[1].occurrence_id)}/`);
   const [monthHref, setMonthHref] = useState(`/mois/${months[0].slug}/`);
   const { state, update } = usePlanner();
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   // « Aujourd'hui » n'est connu que côté navigateur
   useEffect(() => {
@@ -59,6 +62,7 @@ export function Sidebar() {
         { key: "year", href: "/", label: "Agenda 2027", icon: LayoutGrid, match: (p) => p === "/" },
         { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") },
         { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
+        { key: "dates", href: "/dates/", label: "Dates clés & rappels", icon: CalendarHeart, match: (p) => p.startsWith("/dates") },
         { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
       ],
     },
@@ -66,7 +70,7 @@ export function Sidebar() {
       title: "Au fil de la lune",
       links: [
         { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
-        { key: "analyse", href: "/projects/", label: "Mes projets", icon: BarChart3, match: (p) => p.startsWith("/projects") },
+        { key: "projects", href: "/projects/", label: "Mes Projets", icon: FolderKanban, match: (p) => p.startsWith("/projects") },
         { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
       ],
     },
@@ -74,22 +78,33 @@ export function Sidebar() {
 
   const activeMonth = pathname.startsWith("/mois/") ? pathname.split("/")[2] : undefined;
 
-  const onImport = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      importState(await file.text());
-    } catch {
-      alert("Ce fichier n'est pas une sauvegarde valide du planner.");
+  // Enregistre tout ce qui est écrit, vérifie la relecture, puis télécharge aussi une copie JSON.
+  const onSave = () => {
+    const r = saveNow();
+    if (r.ok) {
+      const blob = new Blob([exportState()], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "planner-2027-sauvegarde.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      setSaveMsg({ ok: true, text: `Enregistré à ${r.time}` });
+    } else {
+      setSaveMsg({ ok: false, text: "Échec : ce navigateur bloque l'enregistrement (navigation privée ?)" });
     }
+    window.setTimeout(() => setSaveMsg(null), 6000);
   };
 
-  const onExport = () => {
-    const blob = new Blob([exportState()], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "planner-2027-sauvegarde.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
+  // Export PDF : la boîte d'impression du navigateur propose « Enregistrer au format PDF »
+  const onExportPdf = () => {
+    const previous = document.title;
+    document.title = `Planner 2027 - ${previous.split(" · ")[0]}`;
+    const restore = () => {
+      document.title = previous;
+      window.removeEventListener("afterprint", restore);
+    };
+    window.addEventListener("afterprint", restore);
+    window.print();
   };
 
   return (
@@ -182,20 +197,23 @@ export function Sidebar() {
           <div className="flex gap-gutter-xs pt-gutter-xs" data-no-print>
             <button
               type="button"
-              onClick={onExport}
+              onClick={onSave}
               className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
             >
               <Download size={14} /> Sauvegarder
             </button>
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
+              onClick={onExportPdf}
               className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
             >
-              <Upload size={14} /> Exporter
+              <FileDown size={14} /> Exporter
             </button>
-            <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
           </div>
+          <p role="status" aria-live="polite" data-no-print className={`flex min-h-5 items-center gap-gutter-xs font-sans text-body-sm ${saveMsg?.ok === false ? "text-error" : "text-primary"}`}>
+            {saveMsg && (saveMsg.ok ? <Check size={14} /> : <TriangleAlert size={14} />)}
+            {saveMsg?.text}
+          </p>
         </div>
       </nav>
     </aside>
