@@ -31,19 +31,13 @@ export default function CoverPage() {
         <Card className="flex flex-col gap-gutter-md">
           <Plate src={IMAGES.back} alt="Quatrième de couverture" />
           <div className="flex flex-col gap-gutter-sm">
-            <h2 className="font-display text-headline-lg text-on-surface">Quatrième de couverture</h2>
+            <h2 className="font-display text-headline-lg text-on-surface">Mes Projets</h2>
             <p className="text-body-md text-on-surface-variant">
-              Un carnet pour avancer au rythme de la lune : semaines ISO 8601, jours fériés, phases lunaires à l&apos;heure de Paris.
+              Un carnet pour avancer au rythme de la lune : semaines , jours fériés, phases lunaires.
             </p>
             <div className="flex flex-wrap gap-gutter-sm pt-gutter-sm">
-              <Link href="/" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
-                Ouvrir la vue annuelle
-              </Link>
-              <Link
-                href="/mois/janvier/"
-                className="rounded-cell border border-outline-variant px-gutter-md py-gutter-sm font-sans text-label-lg text-on-surface hover:bg-surface-container"
-              >
-                Commencer en janvier
+              <Link href="/projects" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
+                Voir Mes Projets
               </Link>
             </div>
           </div>
