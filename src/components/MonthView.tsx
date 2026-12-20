@@ -28,7 +28,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
           {(
             [
               ["calendar", "Grille & Objectifs"],
-              ["cover", `MoodBoard (p. ${m.pages.garde})`],
+              ["cover", `MoodBoard`],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -69,7 +69,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
               <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <Pill tone="tertiary">{cp.lune_traditionnelle}</Pill>
                 <Mono className="text-on-surface-variant">
-                  Page {m.pages.garde} · {m.nb_jours} jours ({m.jours_ouvres} ouvrés)
+                  {m.nb_jours} jours ({m.jours_ouvres} ouvrés)
                 </Mono>
               </div>
               <h3 className="font-display text-display-md text-on-surface">{cp.theme}</h3>
