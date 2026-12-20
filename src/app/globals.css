@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Au Fil de la Lune — Planner 2027
+   Design System (Google Stitch) — Next.js App Router & Tailwind CSS v4
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Accents partagés */
+  --gold-accent: #C89B4B;
+  --gold-soft: #FFEED9;
+  --sage-soft: #C8EAE0;
+
+  /* Thème Clair (défaut papier parchemin) */
+  --color-primary: #15332D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #2C4A43;
+  --color-on-primary-container: #FFFFFF;
+
+  --color-secondary: #904B2E;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFDBCE;
+  --color-on-secondary-container: #561F05;
+
+  --color-tertiary: #5F4100;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFEED9;
+  --color-on-tertiary-container: #422C00;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --color-background: #FDF9F1;
+  --color-on-background: #1C1C17;
+  --color-surface: #FDF9F1;
+  --color-surface-dim: #DDDAD2;
+  --color-surface-bright: #FDF9F1;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F7F3EB;
+  --color-surface-container: #F1EDE6;
+  --color-surface-container-high: #ECE8E0;
+  --color-surface-container-highest: #E6E2DA;
+  --color-on-surface: #1C1C17;
+  --color-surface-variant: #DDE4E0;
+  --color-on-surface-variant: #414846;
+
+  --color-outline: #717976;
+  --color-outline-variant: #C1C8C5;
+  --color-inverse-surface: #31302B;
+  --color-inverse-on-surface: #F4F0E8;
+  --color-inverse-primary: #ACCDC4;
+
+  /* Typographie (à charger via next/font/google dans src/app/layout.tsx) */
+  --font-display: var(--font-parisienne), "Parisienne", cursive;
+  --font-sans: var(--font-comfortaa), "Comfortaa", system-ui, sans-serif;
+  --font-mono: var(--font-kodchasan), "Kodchasan", ui-monospace, monospace;
+
+  /* Espacements */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section: 48px;
+  --page-margin: 24px;
+
+  /* Rayons de bordure */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Mouvement & Micro-interactions */
+  --motion-state-change: 120ms ease-out;
+  --motion-surface-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+
+  /* Palettes dynamiques mensuelles (surclassées par mois via style inline) */
+  --palette-1: #15332D;
+  --palette-2: #904B2E;
+  --palette-3: #C89B4B;
+  --palette-4: #C8EAE0;
 }
 
+/* Thème Sombre (classe .dark ou préférence système optionnelle) */
+.dark {
+  --color-primary: #ACCDC4;
+  --color-on-primary: #17362F;
+  --color-primary-container: #2C4A43;
+  --color-on-primary-container: #F3FFFA;
+
+  --color-secondary: #FFB598;
+  --color-on-secondary: #561F05;
+  --color-secondary-container: #76371B;
+  --color-on-secondary-container: #FFEDE7;
+
+  --color-tertiary: #F0BF6B;
+  --color-on-tertiary: #422C00;
+  --color-tertiary-container: #5C3F00;
+  --color-on-tertiary-container: #FFEED9;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --color-background: #14130F;
+  --color-on-background: #E6E2DA;
+  --color-surface: #14130F;
+  --color-surface-dim: #14130F;
+  --color-surface-bright: #3A3934;
+  --color-surface-container-lowest: #0F0E0A;
+  --color-surface-container-low: #1C1C17;
+  --color-surface-container: #20201B;
+  --color-surface-container-high: #2B2A25;
+  --color-surface-container-highest: #363530;
+  --color-on-surface: #E6E2DA;
+  --color-surface-variant: #414846;
+  --color-on-surface-variant: #C1C8C5;
+
+  --color-outline: #8B928F;
+  --color-outline-variant: #414846;
+  --color-inverse-surface: #E6E2DA;
+  --color-inverse-on-surface: #31302B;
+  --color-inverse-primary: #46645D;
+}
+
+/* Exposition des tokens dans Tailwind CSS v4 */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-gold-accent: var(--gold-accent);
+  --color-gold-soft: var(--gold-soft);
+  --color-sage-soft: var(--sage-soft);
+
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+
+  --color-tertiary: var(--color-tertiary);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-on-surface: var(--color-on-surface);
+  --color-surface-variant: var(--color-surface-variant);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-inverse-surface: var(--color-inverse-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-inverse-primary: var(--color-inverse-primary);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Styles de base */
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-size: 15px;
+    line-height: 24px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Classes utilitaires éditoriales (échelle typographique Google Stitch) */
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -0.25px;
+}
+
+@media (min-width: 768px) {
+  .display-lg {
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: 0px;
+}
+
+@media (min-width: 768px) {
+  .display-md {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.25px;
+  }
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.mono-iso {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mise en page principale : barre latérale 260px + canevas fluide max 1200px */
+.planner-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .planner-shell {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.planner-sidebar {
+  background-color: var(--color-surface-container-low);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+@media (min-width: 1024px) {
+  .planner-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--color-outline-variant);
+  }
+}
+
+.planner-canvas {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--page-margin);
+}
+
+/* Cartes papier & cadres d'illustrations aquarelle (bookplates) */
+.paper-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  transition: transform var(--motion-state-change), opacity var(--motion-state-change), border-color var(--motion-state-change);
+}
+
+.bookplate-frame {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: var(--gutter-sm);
+  box-shadow: 0 8px 24px -12px rgba(28, 28, 23, 0.14);
+}
+
+.bookplate-frame img {
+  border-radius: calc(var(--radius-lg) - 4px);
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Badges lunaires & statuts */
+.lunar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-cell {
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-lowest);
+  padding: var(--gutter-sm);
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--motion-state-change), color var(--motion-state-change), opacity var(--motion-state-change);
 }
