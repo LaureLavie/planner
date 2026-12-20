@@ -55,8 +55,8 @@ export function Sidebar() {
     {
       title: "Carnet",
       links: [
-        { key: "home", href: "/accueil/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/accueil") },
-        { key: "year", href: "/", label: "Année 2027", icon: LayoutGrid, match: (p) => p === "/" },
+        { key: "cover", href: "/couverture/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
+        { key: "year", href: "/", label: "Agenda 2027", icon: LayoutGrid, match: (p) => p === "/" },
         { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") },
         { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
         { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
@@ -66,7 +66,7 @@ export function Sidebar() {
       title: "Au fil de la lune",
       links: [
         { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
-        { key: "analyse", href: "/lune/analyse/", label: "Analyse des cycles", icon: BarChart3, match: (p) => p.startsWith("/lune/analyse") },
+        { key: "analyse", href: "/lune/analyse/", label: "Mes projets", icon: BarChart3, match: (p) => p.startsWith("/lune/analyse") },
         { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
       ],
     },
