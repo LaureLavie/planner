@@ -1,0 +1,203 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  BookOpen,
+  CalendarDays,
+  CalendarRange,
+  Download,
+  LayoutGrid,
+  Menu,
+  Moon,
+  MoonStar,
+  NotebookPen,
+  PenLine,
+  Sun,
+  BarChart3,
+  Upload,
+  type LucideIcon,
+} from "lucide-react";
+import { months, planner, weekToSlug, weeks, currentWeekSlug } from "@/lib/planner";
+import { exportState, importState, usePlanner } from "@/lib/store";
+
+interface NavItem {
+  key: string;
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  match: (p: string) => boolean;
+}
+
+export function Sidebar() {
+  const pathname = usePathname() ?? "/";
+  const [open, setOpen] = useState(false);
+  const [weekHref, setWeekHref] = useState(`/semaine/${weekToSlug(weeks[1].occurrence_id)}/`);
+  const [monthHref, setMonthHref] = useState(`/mois/${months[0].slug}/`);
+  const { state, update } = usePlanner();
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  // « Aujourd'hui » n'est connu que côté navigateur
+  useEffect(() => {
+    setWeekHref(`/semaine/${currentWeekSlug()}/`);
+    const now = new Date();
+    if (now.getFullYear() === 2027) setMonthHref(`/mois/${months[now.getMonth()].slug}/`);
+  }, []);
+
+  // Thème clair/sombre
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", state.theme === "dark");
+  }, [state.theme]);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const items: { title: string; links: NavItem[] }[] = [
+    {
+      title: "Carnet",
+      links: [
+        { key: "cover", href: "/couverture/", label: "Couverture & Dos", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
+        { key: "year", href: "/", label: "Vue annuelle 2027", icon: LayoutGrid, match: (p) => p === "/" },
+        { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") },
+        { key: "week", href: weekHref, label: "Semaine ISO", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
+        { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
+      ],
+    },
+    {
+      title: "Au fil de la lune",
+      links: [
+        { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
+        { key: "analyse", href: "/lune/analyse/", label: "Analyse des cycles", icon: BarChart3, match: (p) => p.startsWith("/lune/analyse") },
+        { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
+      ],
+    },
+  ];
+
+  const activeMonth = pathname.startsWith("/mois/") ? pathname.split("/")[2] : undefined;
+
+  const onImport = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      importState(await file.text());
+    } catch {
+      alert("Ce fichier n'est pas une sauvegarde valide du planner.");
+    }
+  };
+
+  const onExport = () => {
+    const blob = new Blob([exportState()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "planner-2027-sauvegarde.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  return (
+    <aside className="shrink-0 border-b border-outline-variant bg-surface-low p-gutter-lg lg:sticky lg:top-0 lg:h-screen lg:w-72 lg:overflow-y-auto lg:border-b-0 lg:border-r">
+      <div className="flex items-center justify-between gap-gutter-sm">
+        <Link href="/" className="flex items-center gap-gutter-sm">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+            <Moon size={20} />
+          </span>
+          <span>
+            <span className="block whitespace-nowrap font-display text-headline-md leading-none text-on-surface">Planner 2027</span>
+            <span className="block font-sans text-body-sm text-on-surface-variant">Au fil de la lune</span>
+          </span>
+        </Link>
+        <div className="flex items-center gap-gutter-xs">
+          <button
+            type="button"
+            aria-label={state.theme === "dark" ? "Passer en mode clair" : "Passer en mode nuit"}
+            onClick={() => update((d) => void (d.theme = d.theme === "dark" ? "light" : "dark"))}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-lowest text-on-surface"
+          >
+            {state.theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          <button
+            type="button"
+            aria-label="Menu du carnet"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline-variant bg-surface-lowest text-on-surface lg:hidden"
+          >
+            <Menu size={16} />
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation du planner" className={`${open ? "flex" : "hidden"} mt-gutter-lg flex-col gap-gutter-lg lg:flex`}>
+        {items.map((group) => (
+          <div key={group.title} className="flex flex-col gap-gutter-xs">
+            <span className="px-gutter-sm font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">{group.title}</span>
+            {group.links.map(({ key, href, label, icon: Icon, match }) => {
+              const active = match(pathname);
+              return (
+                <Link
+                  key={key}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center gap-gutter-sm rounded-cell px-gutter-sm py-gutter-sm font-sans text-label-lg transition-colors duration-150 ${
+                    active ? "bg-primary text-on-primary" : "text-on-surface hover:bg-surface-container"
+                  }`}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+
+        <div className="flex flex-col gap-gutter-xs">
+          <span className="px-gutter-sm font-sans text-label-sm uppercase tracking-wider text-on-surface-variant">12 mois · 2027</span>
+          <div className="grid grid-cols-3 gap-gutter-xs">
+            {months.map((m) => {
+              const active = activeMonth === m.slug;
+              return (
+                <Link
+                  key={m.slug}
+                  href={`/mois/${m.slug}/`}
+                  className={`rounded-cell px-gutter-xs py-gutter-xs text-center font-sans text-label-sm transition-colors duration-150 ${
+                    active
+                      ? "bg-primary text-on-primary"
+                      : "border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container"
+                  }`}
+                >
+                  {m.nom.slice(0, 4)}.
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+          <div className="flex items-center justify-between">
+            <span className="font-sans text-body-sm text-on-surface-variant">Pages</span>
+            <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.pages_total} pages</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="font-sans text-body-sm text-on-surface-variant">Semaines ISO</span>
+            <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.semaines_iso_uniques} uniques</span>
+          </div>
+          <div className="flex gap-gutter-xs pt-gutter-xs" data-no-print>
+            <button
+              type="button"
+              onClick={onExport}
+              className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
+            >
+              <Download size={14} /> Sauvegarder
+            </button>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
+            >
+              <Upload size={14} /> Restaurer
+            </button>
+            <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
+          </div>
+        </div>
+      </nav>
+    </aside>
+  );
+}

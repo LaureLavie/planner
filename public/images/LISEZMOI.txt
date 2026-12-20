@@ -1,0 +1,9 @@
+Place ici tes aquarelles (JPG). Noms attendus :
+
+  page-garde.jpg   (couverture)           <- page-garde-f10d7a.jpg
+  page-dos.jpg     (quatrième)            <- page-dos-fe34e0.jpg
+  hiver.jpg        printemps.jpg          <- hiver-369a0e.jpg, printemps-3efa35.jpg
+  ete.jpg          automne.jpg            <- t-5a30bb.jpg, automne-21991b.jpg
+  mois-01.jpg ... mois-12.jpg             <- 01-8d12a7.jpg ... 12-63305c.jpg
+
+Tant qu'un fichier manque, un cadre aquarelle de remplacement s'affiche (rien ne casse).

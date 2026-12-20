@@ -1,0 +1,234 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { MoonIcon } from "./MoonIcon";
+import { SafeImg } from "./SafeImg";
+import { Card, Mono, Pill, Plate } from "./ui";
+import { IMAGES, fmtFull, fmtShort, weekToSlug } from "@/lib/planner";
+import { usePlanner } from "@/lib/store";
+import type { Month } from "@/lib/types";
+
+const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+
+export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurrence_id: string; label: string; plage: string }[] }) {
+  const [tab, setTab] = useState<"calendar" | "cover">("calendar");
+  const { state, update } = usePlanner();
+  const img = IMAGES.month(m.index);
+  const phases = m.month_page.phases_lune;
+  const cp = m.cover_page;
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div
+          role="tablist"
+          aria-label="Vue du mois"
+          className="inline-flex items-center gap-gutter-xs rounded-md border border-outline-variant bg-surface-container p-gutter-xs"
+        >
+          {(
+            [
+              ["calendar", "Grille & Objectifs"],
+              ["cover", `Garde illustrée (p. ${m.pages.garde})`],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={`rounded-cell px-gutter-md py-gutter-xs font-sans text-label-lg transition-colors duration-150 ${
+                tab === key ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-gutter-xs">
+          {weeks.map((w) => (
+            <Link
+              key={w.occurrence_id}
+              href={`/semaine/${weekToSlug(w.occurrence_id)}/`}
+              className="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-lowest px-gutter-md py-gutter-xs transition-colors duration-150 hover:bg-primary hover:text-on-primary"
+            >
+              <Mono>{w.label}</Mono>
+              <span className="font-sans text-label-sm">
+                {w.plage.slice(0, 5)}–{w.plage.slice(13, 18)}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {tab === "cover" ? (
+        <div className="grid items-start gap-gutter-xl lg:grid-cols-12">
+          <Plate src={img} alt={`Garde ${m.nom}`} className="lg:col-span-5" />
+          <div className="flex flex-col gap-gutter-lg lg:col-span-7">
+            <Card className="flex flex-col gap-gutter-md">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <Pill tone="tertiary">{cp.lune_traditionnelle}</Pill>
+                <Mono className="text-on-surface-variant">
+                  Page {m.pages.garde} · {m.nb_jours} jours ({m.jours_ouvres} ouvrés)
+                </Mono>
+              </div>
+              <h3 className="font-display text-display-md text-on-surface">{cp.theme}</h3>
+              <p className="text-body-lg text-on-surface-variant text-pretty">{cp.energie}</p>
+              <blockquote className="flex flex-col gap-gutter-xs rounded-md border border-outline-variant bg-surface-low p-gutter-md">
+                <p className="font-display text-headline-md text-on-surface">« {cp.citation.text} »</p>
+                <footer className="text-body-sm text-on-surface-variant">
+                  — {cp.citation.auteur} ({cp.citation.source})
+                </footer>
+              </blockquote>
+            </Card>
+            <Card className="flex flex-col gap-gutter-sm">
+              <h4 className="font-sans text-title-md text-on-surface">Palette du mois</h4>
+              <div className="flex flex-wrap gap-gutter-sm">
+                {cp.palette.map((c) => (
+                  <div key={c.hex} className="flex items-center gap-gutter-xs">
+                    <span className="h-6 w-6 rounded-full border border-outline-variant" style={{ background: c.hex }} />
+                    <span className="text-body-sm text-on-surface-variant">{c.nom}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+            <Card className="flex flex-col gap-gutter-sm">
+              <h4 className="font-sans text-title-md text-on-surface">Pleine lune du mois</h4>
+              <p className="tabular text-body-md text-on-surface-variant">
+                {cp.pleine_lune.jour} {fmtFull(cp.pleine_lune.date)} à {cp.pleine_lune.heure_locale} (heure de Paris)
+              </p>
+            </Card>
+          </div>
+        </div>
+      ) : (
+        <div className="grid items-start gap-gutter-lg lg:grid-cols-12">
+          <div className="flex flex-col gap-gutter-sm lg:col-span-8">
+            <div className="grid grid-cols-8 gap-gutter-xs pb-gutter-xs text-center">
+              {["ISO", ...DAYS].map((d) => (
+                <span key={d} className="font-sans text-label-sm text-on-surface-variant">
+                  {d}
+                </span>
+              ))}
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              {m.month_page.grille.map((row) => (
+                <div key={row.occurrence_id} className="grid grid-cols-8 items-stretch gap-gutter-xs">
+                  <Link
+                    href={`/semaine/${weekToSlug(row.occurrence_id)}/`}
+                    className="flex flex-col items-center justify-center rounded-cell border border-outline-variant bg-surface-low px-gutter-xs py-gutter-sm transition-colors duration-150 hover:bg-primary hover:text-on-primary"
+                  >
+                    <Mono>{row.label}</Mono>
+                    {row.chevauchement && <span className="font-sans text-label-sm opacity-75">chev.</span>}
+                  </Link>
+                  {row.cells.map((cell) => {
+                    const holiday = cell.marques.includes("ferie");
+                    const pont = cell.marques.includes("pont");
+                    const moon = phases.find((p) => p.date === cell.date);
+                    const tasks = state.dayTasks[cell.date] ?? [];
+                    const done = tasks.filter((t) => t.done).length;
+                    const bg = !cell.dans_mois
+                      ? "bg-surface-container text-on-surface-variant opacity-55"
+                      : holiday
+                        ? "bg-secondary-container text-on-secondary-container"
+                        : "bg-surface-lowest text-on-surface";
+                    return (
+                      <Link
+                        key={cell.date}
+                        href={`/semaine/${weekToSlug(row.occurrence_id)}/`}
+                        className={`flex min-h-20 flex-col justify-between gap-gutter-xs rounded-cell border border-outline-variant p-gutter-xs transition-colors duration-150 hover:border-primary ${bg}`}
+                      >
+                        <div className="flex items-center justify-between gap-gutter-xs">
+                          <Mono>{cell.jour_du_mois}</Mono>
+                          {moon && (
+                            <span className="text-tertiary" title={`${moon.label} (${moon.heure_locale})`}>
+                              <MoonIcon type={moon.type} size={16} />
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-gutter-xs">
+                          {holiday && <span className="font-sans text-label-sm">Férié</span>}
+                          {pont && <span className="font-sans text-label-sm text-tertiary">Pont</span>}
+                          {tasks.length > 0 && (
+                            <Mono className="text-primary">
+                              {done}/{tasks.length}
+                            </Mono>
+                          )}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-gutter-md lg:col-span-4">
+            <div className="flex items-center gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm">
+              <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-cell bg-gradient-to-br from-sage-soft to-gold-soft">
+                <SafeImg src={img} alt={m.nom} className="h-full w-full object-cover" />
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-display text-headline-md text-on-surface">{cp.mot_cle}</span>
+                <span className="text-body-sm text-on-surface-variant">{cp.lune_traditionnelle}</span>
+              </div>
+            </div>
+
+            <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
+              <h4 className="font-sans text-title-md text-on-surface">Phases de la lune</h4>
+              {phases.map((p) => (
+                <div key={p.date + p.type} className="flex items-center justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0">
+                  <span className="flex items-center gap-gutter-sm text-body-md text-on-surface">
+                    <span className="text-tertiary">
+                      <MoonIcon type={p.type} size={20} />
+                    </span>
+                    {p.label}
+                  </span>
+                  <Mono className="text-on-surface-variant">
+                    {p.jour.slice(0, 3)}. {fmtShort(p.date)} · {p.heure_locale}
+                  </Mono>
+                </div>
+              ))}
+            </Card>
+
+            <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
+              <h4 className="font-sans text-title-md text-on-surface">Rappels & dates clés</h4>
+              {m.month_page.rappels_dates_cles.length === 0 ? (
+                <p className="text-body-sm text-on-surface-variant">Aucun jour férié ou événement majeur ce mois-ci.</p>
+              ) : (
+                m.month_page.rappels_dates_cles.map((r) => (
+                  <div key={r.date} className="flex items-start justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0">
+                    <Mono className="shrink-0 text-secondary">{r.date_fr.slice(0, 5)}</Mono>
+                    <span className="text-right text-body-sm text-on-surface">{r.items.map((i) => i.label).join(" · ")}</span>
+                  </div>
+                ))
+              )}
+            </Card>
+
+            <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
+              <label htmlFor="month-goal" className="font-sans text-title-md text-on-surface">
+                Objectifs du mois
+              </label>
+              <textarea
+                id="month-goal"
+                rows={3}
+                placeholder={`Vos intentions pour ${m.nom}…`}
+                value={state.monthGoals[m.ym] ?? ""}
+                onChange={(e) => update((d) => void (d.monthGoals[m.ym] = e.target.value))}
+              />
+              <label htmlFor="month-note" className="font-sans text-label-lg text-on-surface">
+                Notes
+              </label>
+              <textarea
+                id="month-note"
+                rows={3}
+                placeholder="Idées, rendez-vous, lectures…"
+                value={state.monthNotes[m.ym] ?? ""}
+                onChange={(e) => update((d) => void (d.monthNotes[m.ym] = e.target.value))}
+              />
+            </Card>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

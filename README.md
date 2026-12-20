@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Au fil de la lune — Planner 2027
 
-## Getting Started
+Planner & bullet journal web (Next.js 15 · React 19 · Tailwind 4), export statique pour GitHub Pages.
+Polices : Parisienne (display) · Comfortaa (texte) · Kodchasan (chiffres). Design system : `DESIGN.md`.
 
-First, run the development server:
+## Démarrer dans VS Code
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ajoute tes illustrations dans `public/images/` (voir `public/images/LISEZMOI.txt`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Contenu |
+|---|---|
+| `/` | Vue annuelle : saisons, 12 mois, fériés, repères astronomiques |
+| `/couverture/` | Couverture, quatrième, « ce carnet appartient à » |
+| `/mois/[slug]/` | Grille ISO du mois, phases de lune, objectifs, garde illustrée |
+| `/semaine/[id]/` | Top 3, 7 jours avec tâches, gratitudes, citation (61 semaines) |
+| `/notes/` | Index, 6 pages libres, collections |
+| `/lune/` · `/lune/analyse/` | Suivi des phases, intentions de pleine lune, analyse des cycles |
+| `/journal/` | Journal quotidien (météo intérieure, gratitudes, bilan du soir) |
 
-## Learn More
+- Les données du calendrier viennent de `src/data/planner-2027.json` (lu au build).
+- Tes saisies sont enregistrées dans le navigateur (`localStorage`, clé `planner_2027_au_fil_de_la_lune_v1`).
+  Boutons **Sauvegarder / Restaurer** dans le menu pour exporter en JSON ou changer d'appareil.
 
-To learn more about Next.js, take a look at the following resources:
+## Déployer sur GitHub Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crée le dépôt **`planner`** (le workflow utilise `NEXT_PUBLIC_BASE_PATH: "/planner"` ; si ton dépôt s'appelle autrement, change cette valeur dans `.github/workflows/deploy.yml`).
+2. GitHub → *Settings → Pages → Source : **GitHub Actions***.
+3. `git push` sur `main` : le site sera sur `https://<ton-user>.github.io/planner/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Tester le build de prod en local, avec le même préfixe :
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/planner npm run build
+npx serve out
+```

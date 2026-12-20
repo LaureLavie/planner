@@ -1,46 +1,29 @@
 import type { Metadata } from "next";
-import { Parisienne, Kodchasan, Comfortaa } from "next/font/google";
+import type { ReactNode } from "react";
+import { Sidebar } from "@/components/Sidebar";
 import "./globals.css";
 
-const parisienne = Parisienne({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-parisienne",
-  display: "swap",
-});
-
-const kodchasan = Kodchasan({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-kodchasan",
-  display: "swap",
-});
-
-const comfortaa = Comfortaa({
-  subsets: ["latin", "cyrillic", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-comfortaa",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Au Fil de la Lune — Planner 2027",
-  description:
-    "Planificateur éditorial 2027 inspiré des cycles lunaires et aquarelles botaniques.",
+  title: { default: "Planner 2027 — Au fil de la lune", template: "%s · Au fil de la lune 2027" },
+  description: "Planificateur & bullet journal 2027 : semaines ISO, jours fériés, phases de lune.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Applique le thème avant le premier rendu pour éviter le flash clair → sombre
+const themeScript = `try{var s=JSON.parse(localStorage.getItem('planner_2027_au_fil_de_la_lune_v1')||'{}');if(s.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="fr"
-      className={`${parisienne.variable} ${kodchasan.variable} ${comfortaa.variable}`}
-    >
-      <body className="bg-surface text-on-surface font-sans antialiased">
-        {children}
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans antialiased">
+        <div className="flex min-h-screen flex-col lg:flex-row">
+          <Sidebar />
+          <main className="min-w-0 flex-1 p-gutter-md lg:p-gutter-xl">
+            <div className="page-enter mx-auto flex max-w-[1200px] flex-col gap-gutter-lg">{children}</div>
+          </main>
+        </div>
       </body>
     </html>
   );

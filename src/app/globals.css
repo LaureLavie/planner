@@ -1,357 +1,254 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   Au Fil de la Lune — Planner 2027
-   Design System (Google Stitch) — Next.js App Router & Tailwind CSS v4
-   ========================================================================== */
+/* Polices (embarquées via @fontsource : aucune requête externe au runtime) */
+@import "@fontsource/parisienne/400.css";
+@import "@fontsource/comfortaa/400.css";
+@import "@fontsource/comfortaa/500.css";
+@import "@fontsource/comfortaa/700.css";
+@import "@fontsource/kodchasan/400.css";
+@import "@fontsource/kodchasan/500.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Jetons de couleur : Light = parchemin, Dark = nuit de forêt ───────── */
 :root {
-  /* Accents partagés */
-  --gold-accent: #C89B4B;
-  --gold-soft: #FFEED9;
-  --sage-soft: #C8EAE0;
+  /* Avec next/font ces variables sont injectées automatiquement ; avec @fontsource on les déclare ici,
+     ce qui garde ta pile de polices (var(--font-xxx), "Nom", fallback) parfaitement valide. */
+  --font-parisienne: "Parisienne";
+  --font-comfortaa: "Comfortaa";
+  --font-kodchasan: "Kodchasan";
 
-  /* Thème Clair (défaut papier parchemin) */
-  --color-primary: #15332D;
-  --color-on-primary: #FFFFFF;
-  --color-primary-container: #2C4A43;
-  --color-on-primary-container: #FFFFFF;
+  --c-primary: #15332d;
+  --c-on-primary: #ffffff;
+  --c-primary-container: #2c4a43;
+  --c-on-primary-container: #ffffff;
+  --c-secondary: #904b2e;
+  --c-on-secondary: #ffffff;
+  --c-secondary-container: #ffdbce;
+  --c-on-secondary-container: #561f05;
+  --c-tertiary: #5f4100;
+  --c-on-tertiary: #ffffff;
+  --c-tertiary-container: #ffeed9;
+  --c-on-tertiary-container: #422c00;
+  --c-error: #ba1a1a;
+  --c-error-container: #ffdad6;
+  --c-background: #fdf9f1;
+  --c-surface: #fdf9f1;
+  --c-surface-lowest: #ffffff;
+  --c-surface-low: #f7f3eb;
+  --c-surface-container: #f1ede6;
+  --c-surface-high: #ece8e0;
+  --c-surface-highest: #e6e2da;
+  --c-on-surface: #1c1c17;
+  --c-surface-variant: #dde4e0;
+  --c-on-surface-variant: #414846;
+  --c-outline: #717976;
+  --c-outline-variant: #c1c8c5;
+  --c-gold: #c89b4b;
+  --c-gold-soft: #ffeed9;
+  --c-sage-soft: #c8eae0;
+}
 
-  --color-secondary: #904B2E;
-  --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #FFDBCE;
-  --color-on-secondary-container: #561F05;
+.dark {
+  --c-primary: #accdc4;
+  --c-on-primary: #17362f;
+  --c-primary-container: #2c4a43;
+  --c-on-primary-container: #f3fffa;
+  --c-secondary: #ffb598;
+  --c-on-secondary: #561f05;
+  --c-secondary-container: #76371b;
+  --c-on-secondary-container: #ffede7;
+  --c-tertiary: #f0bf6b;
+  --c-on-tertiary: #422c00;
+  --c-tertiary-container: #5c3f00;
+  --c-on-tertiary-container: #ffeed9;
+  --c-error: #ffb4ab;
+  --c-error-container: #93000a;
+  --c-background: #14130f;
+  --c-surface: #14130f;
+  --c-surface-lowest: #0f0e0a;
+  --c-surface-low: #1c1c17;
+  --c-surface-container: #20201b;
+  --c-surface-high: #2b2a25;
+  --c-surface-highest: #363530;
+  --c-on-surface: #e6e2da;
+  --c-surface-variant: #414846;
+  --c-on-surface-variant: #c1c8c5;
+  --c-outline: #8b928f;
+  --c-outline-variant: #414846;
+  --c-gold: #f0bf6b;
+  --c-gold-soft: #5c3f00;
+  --c-sage-soft: #2c4a43;
+}
 
-  --color-tertiary: #5F4100;
-  --color-on-tertiary: #FFFFFF;
-  --color-tertiary-container: #FFEED9;
-  --color-on-tertiary-container: #422C00;
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-secondary: var(--c-secondary);
+  --color-on-secondary: var(--c-on-secondary);
+  --color-secondary-container: var(--c-secondary-container);
+  --color-on-secondary-container: var(--c-on-secondary-container);
+  --color-tertiary: var(--c-tertiary);
+  --color-on-tertiary: var(--c-on-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary-container: var(--c-on-tertiary-container);
+  --color-error: var(--c-error);
+  --color-error-container: var(--c-error-container);
+  --color-background: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-surface-lowest: var(--c-surface-lowest);
+  --color-surface-low: var(--c-surface-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-high: var(--c-surface-high);
+  --color-surface-highest: var(--c-surface-highest);
+  --color-on-surface: var(--c-on-surface);
+  --color-surface-variant: var(--c-surface-variant);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+  --color-gold: var(--c-gold);
+  --color-gold-soft: var(--c-gold-soft);
+  --color-sage-soft: var(--c-sage-soft);
+}
 
-  --color-error: #BA1A1A;
-  --color-on-error: #FFFFFF;
-  --color-error-container: #FFDAD6;
-  --color-on-error-container: #410002;
-
-  --color-background: #FDF9F1;
-  --color-on-background: #1C1C17;
-  --color-surface: #FDF9F1;
-  --color-surface-dim: #DDDAD2;
-  --color-surface-bright: #FDF9F1;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F7F3EB;
-  --color-surface-container: #F1EDE6;
-  --color-surface-container-high: #ECE8E0;
-  --color-surface-container-highest: #E6E2DA;
-  --color-on-surface: #1C1C17;
-  --color-surface-variant: #DDE4E0;
-  --color-on-surface-variant: #414846;
-
-  --color-outline: #717976;
-  --color-outline-variant: #C1C8C5;
-  --color-inverse-surface: #31302B;
-  --color-inverse-on-surface: #F4F0E8;
-  --color-inverse-primary: #ACCDC4;
-
-  /* Typographie (à charger via next/font/google dans src/app/layout.tsx) */
+@theme {
+  /* Polices finales */
   --font-display: var(--font-parisienne), "Parisienne", cursive;
   --font-sans: var(--font-comfortaa), "Comfortaa", system-ui, sans-serif;
   --font-mono: var(--font-kodchasan), "Kodchasan", ui-monospace, monospace;
 
-  /* Espacements */
-  --gutter-xs: 4px;
-  --gutter-sm: 8px;
-  --gutter-md: 16px;
-  --gutter-lg: 24px;
-  --gutter-xl: 32px;
-  --section: 48px;
-  --page-margin: 24px;
+  /* Espacements (rythme 4 / 8) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
 
-  /* Rayons de bordure */
+  /* Rayons */
   --radius-sm: 4px;
-  --radius-default: 8px;
+  --radius-cell: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --radius-full: 9999px;
 
-  /* Mouvement & Micro-interactions */
-  --motion-state-change: 120ms ease-out;
-  --motion-surface-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
-  --motion-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+  /* Typographie — Parisienne (script) pour les titres, Comfortaa pour le texte, Kodchasan pour les chiffres */
+  --text-display-lg: 60px;
+  --text-display-lg--line-height: 64px;
+  --text-display-md: 46px;
+  --text-display-md--line-height: 52px;
+  --text-headline-lg: 38px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
 
-  /* Palettes dynamiques mensuelles (surclassées par mois via style inline) */
-  --palette-1: #15332D;
-  --palette-2: #904B2E;
-  --palette-3: #C89B4B;
-  --palette-4: #C8EAE0;
+  /* Mouvement */
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Thème Sombre (classe .dark ou préférence système optionnelle) */
-.dark {
-  --color-primary: #ACCDC4;
-  --color-on-primary: #17362F;
-  --color-primary-container: #2C4A43;
-  --color-on-primary-container: #F3FFFA;
-
-  --color-secondary: #FFB598;
-  --color-on-secondary: #561F05;
-  --color-secondary-container: #76371B;
-  --color-on-secondary-container: #FFEDE7;
-
-  --color-tertiary: #F0BF6B;
-  --color-on-tertiary: #422C00;
-  --color-tertiary-container: #5C3F00;
-  --color-on-tertiary-container: #FFEED9;
-
-  --color-error: #FFB4AB;
-  --color-on-error: #690005;
-  --color-error-container: #93000A;
-  --color-on-error-container: #FFDAD6;
-
-  --color-background: #14130F;
-  --color-on-background: #E6E2DA;
-  --color-surface: #14130F;
-  --color-surface-dim: #14130F;
-  --color-surface-bright: #3A3934;
-  --color-surface-container-lowest: #0F0E0A;
-  --color-surface-container-low: #1C1C17;
-  --color-surface-container: #20201B;
-  --color-surface-container-high: #2B2A25;
-  --color-surface-container-highest: #363530;
-  --color-on-surface: #E6E2DA;
-  --color-surface-variant: #414846;
-  --color-on-surface-variant: #C1C8C5;
-
-  --color-outline: #8B928F;
-  --color-outline-variant: #414846;
-  --color-inverse-surface: #E6E2DA;
-  --color-inverse-on-surface: #31302B;
-  --color-inverse-primary: #46645D;
-}
-
-/* Exposition des tokens dans Tailwind CSS v4 */
-@theme inline {
-  --color-gold-accent: var(--gold-accent);
-  --color-gold-soft: var(--gold-soft);
-  --color-sage-soft: var(--sage-soft);
-
-  --color-primary: var(--color-primary);
-  --color-on-primary: var(--color-on-primary);
-  --color-primary-container: var(--color-primary-container);
-  --color-on-primary-container: var(--color-on-primary-container);
-
-  --color-secondary: var(--color-secondary);
-  --color-on-secondary: var(--color-on-secondary);
-  --color-secondary-container: var(--color-secondary-container);
-  --color-on-secondary-container: var(--color-on-secondary-container);
-
-  --color-tertiary: var(--color-tertiary);
-  --color-on-tertiary: var(--color-on-tertiary);
-  --color-tertiary-container: var(--color-tertiary-container);
-  --color-on-tertiary-container: var(--color-on-tertiary-container);
-
-  --color-error: var(--color-error);
-  --color-on-error: var(--color-on-error);
-  --color-error-container: var(--color-error-container);
-  --color-on-error-container: var(--color-on-error-container);
-
-  --color-background: var(--color-background);
-  --color-on-background: var(--color-on-background);
-  --color-surface: var(--color-surface);
-  --color-surface-dim: var(--color-surface-dim);
-  --color-surface-bright: var(--color-surface-bright);
-  --color-surface-container-lowest: var(--color-surface-container-lowest);
-  --color-surface-container-low: var(--color-surface-container-low);
-  --color-surface-container: var(--color-surface-container);
-  --color-surface-container-high: var(--color-surface-container-high);
-  --color-surface-container-highest: var(--color-surface-container-highest);
-  --color-on-surface: var(--color-on-surface);
-  --color-surface-variant: var(--color-surface-variant);
-  --color-on-surface-variant: var(--color-on-surface-variant);
-
-  --color-outline: var(--color-outline);
-  --color-outline-variant: var(--color-outline-variant);
-  --color-inverse-surface: var(--color-inverse-surface);
-  --color-inverse-on-surface: var(--color-inverse-on-surface);
-  --color-inverse-primary: var(--color-inverse-primary);
-
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
-  --radius-full: var(--radius-full);
-}
-
-/* Styles de base */
 @layer base {
   html {
-    background-color: var(--color-background);
-    color: var(--color-on-background);
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--c-surface);
+    color: var(--c-on-surface);
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
+  ::selection {
+    background: var(--c-primary-container);
+    color: var(--c-on-primary-container);
+  }
+  /* Display / headline : toujours en Parisienne, graisse normale (police sans gras) */
+  .font-display {
+    font-weight: 400;
+  }
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    background: var(--c-surface-low);
+    border: 1px solid var(--c-outline-variant);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    font-size: 13px;
+    color: var(--c-on-surface);
+    font-family: var(--font-sans);
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 0;
+    border-color: var(--c-primary);
+  }
+  input[type="checkbox"] {
+    accent-color: var(--c-primary);
+    width: 16px;
+    height: 16px;
+  }
+}
 
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page qui s'ouvre comme un feuillet de vélin */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-enter 240ms var(--ease-surface-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* Impression : on ne garde que le contenu du feuillet */
+@media print {
+  aside,
+  [data-no-print] {
+    display: none !important;
+  }
   body {
-    background-color: var(--color-surface);
-    color: var(--color-on-surface);
-    font-size: 15px;
-    line-height: 24px;
-    overflow-x: hidden;
+    background: #fff;
   }
-
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-display);
-  }
-}
-
-/* Classes utilitaires éditoriales (échelle typographique Google Stitch) */
-.display-lg {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 38px;
-  letter-spacing: -0.25px;
-}
-
-@media (min-width: 768px) {
-  .display-lg {
-    font-size: 48px;
-    line-height: 54px;
-    letter-spacing: -0.5px;
-  }
-}
-
-.display-md {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 34px;
-  letter-spacing: 0px;
-}
-
-@media (min-width: 768px) {
-  .display-md {
-    font-size: 36px;
-    line-height: 42px;
-    letter-spacing: -0.25px;
-  }
-}
-
-.headline-lg {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 34px;
-}
-
-.headline-md {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 28px;
-}
-
-.mono-iso {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
-}
-
-.mono-sm {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.2px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Mise en page principale : barre latérale 260px + canevas fluide max 1200px */
-.planner-shell {
-  display: grid;
-  grid-template-columns: 1fr;
-  min-height: 100vh;
-}
-
-@media (min-width: 1024px) {
-  .planner-shell {
-    grid-template-columns: 260px 1fr;
-  }
-}
-
-.planner-sidebar {
-  background-color: var(--color-surface-container-low);
-  border-bottom: 1px solid var(--color-outline-variant);
-}
-
-@media (min-width: 1024px) {
-  .planner-sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    border-bottom: none;
-    border-right: 1px solid var(--color-outline-variant);
-  }
-}
-
-.planner-canvas {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: var(--page-margin);
-}
-
-/* Cartes papier & cadres d'illustrations aquarelle (bookplates) */
-.paper-card {
-  background-color: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-md);
-  transition: transform var(--motion-state-change), opacity var(--motion-state-change), border-color var(--motion-state-change);
-}
-
-.bookplate-frame {
-  background-color: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-lg);
-  padding: var(--gutter-sm);
-  box-shadow: 0 8px 24px -12px rgba(28, 28, 23, 0.14);
-}
-
-.bookplate-frame img {
-  border-radius: calc(var(--radius-lg) - 4px);
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Badges lunaires & statuts */
-.lunar-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-tertiary-container);
-  color: var(--color-on-tertiary-container);
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  font-variant-numeric: tabular-nums;
-}
-
-.day-cell {
-  border: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-default);
-  background-color: var(--color-surface-container-lowest);
-  padding: var(--gutter-sm);
-  font-variant-numeric: tabular-nums;
-  transition: transform var(--motion-state-change), color var(--motion-state-change), opacity var(--motion-state-change);
 }
