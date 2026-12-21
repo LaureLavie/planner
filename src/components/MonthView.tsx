@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { Wallet } from "lucide-react";
 import { MoonIcon } from "./MoonIcon";
 import { SafeImg } from "./SafeImg";
 import { Card, Mono, Pill, Plate } from "./ui";
@@ -52,6 +53,12 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-gutter-xs">
+          <Link
+            href={`/mois/${m.slug}/budget/`}
+            className="inline-flex items-center gap-gutter-xs rounded-full bg-primary px-gutter-md py-gutter-xs font-sans text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary-container"
+          >
+            <Wallet size={14} aria-hidden="true" /> Budget du mois
+          </Link>
           {weeks.map((w) => (
             <Link
               key={w.occurrence_id}

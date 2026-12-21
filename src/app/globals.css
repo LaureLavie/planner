@@ -111,6 +111,29 @@
   --color-gold: var(--c-gold);
   --color-gold-soft: var(--c-gold-soft);
   --color-sage-soft: var(--c-sage-soft);
+
+  --color-m-primary: var(--b-primary);
+  --color-m-on-primary: var(--b-on-primary);
+  --color-m-secondary: var(--b-secondary);
+  --color-m-container: var(--b-container);
+  --color-m-on-container: var(--b-on-container);
+  --color-m-accent: var(--b-accent);
+}
+
+/* Thème d'un mois (budget) : les variables --bl-* / --bd-* sont posées en ligne par monthTheme() */
+.month-theme {
+  --b-primary: var(--bl-primary);
+  --b-on-primary: var(--bl-on-primary);
+  --b-secondary: var(--bl-secondary);
+  --b-container: var(--bl-container);
+  --b-on-container: var(--bl-on-container);
+}
+.dark .month-theme {
+  --b-primary: var(--bd-primary);
+  --b-on-primary: var(--bd-on-primary);
+  --b-secondary: var(--bd-secondary);
+  --b-container: var(--bd-container);
+  --b-on-container: var(--bd-on-container);
 }
 
 @theme {

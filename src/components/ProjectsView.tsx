@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Card, Mono } from "./ui";
 import { emptyProject, usePlanner, type ProjectData } from "@/lib/store";
 
-const PAGES = [1, 2, 3, 4, 5]; // 4 pages « Projets » dans le carnet
+const PAGES = [95, 96, 97, 98]; // 4 pages « Projets » dans le carnet
 
 export function ProjectsView() {
   const { state, update } = usePlanner();

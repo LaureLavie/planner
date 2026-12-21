@@ -15,6 +15,7 @@ import {
   PenLine,
   Sun,
   CalendarHeart,
+  Wallet,
   FileDown,
   FolderKanban,
   Check,
@@ -54,13 +55,17 @@ export function Sidebar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  const activeMonth = pathname.startsWith("/mois/") ? pathname.split("/")[2] : undefined;
+  const budgetHref = activeMonth ? `/mois/${activeMonth}/budget/` : `${monthHref}budget/`;
+
   const items: { title: string; links: NavItem[] }[] = [
     {
       title: "Carnet",
       links: [
         { key: "cover", href: "/couverture/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
         { key: "year", href: "/", label: "Agenda 2027", icon: LayoutGrid, match: (p) => p === "/" },
-        { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") },
+        { key: "month", href: monthHref, label: "Mois & Lune", icon: CalendarDays, match: (p) => p.startsWith("/mois") && !p.includes("/budget") },
+        { key: "budget", href: budgetHref, label: "Budget du mois", icon: Wallet, match: (p) => p.includes("/budget") },
         { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
         { key: "dates", href: "/dates/", label: "Dates clés & rappels", icon: CalendarHeart, match: (p) => p.startsWith("/dates") },
         { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
@@ -76,7 +81,6 @@ export function Sidebar() {
     },
   ];
 
-  const activeMonth = pathname.startsWith("/mois/") ? pathname.split("/")[2] : undefined;
 
   // Enregistre tout ce qui est écrit, vérifie la relecture, puis télécharge aussi une copie JSON.
   const onSave = () => {

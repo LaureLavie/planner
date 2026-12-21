@@ -36,6 +36,30 @@ export const emptyProject = (): ProjectData => ({
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
+export interface BudgetRow {
+  date: string;
+  label: string;
+  amount: string; // saisi tel quel (« 12,50 »), converti au calcul
+}
+export interface BudgetData {
+  revenus: BudgetRow[];
+  variables: BudgetRow[];
+  fixes: BudgetRow[];
+  credits: BudgetRow[];
+  notes: string;
+}
+export type BudgetKey = "revenus" | "variables" | "fixes" | "credits";
+
+const blankRows = (n: number): BudgetRow[] => Array.from({ length: n }, () => ({ date: "", label: "", amount: "" }));
+export const emptyBudget = (): BudgetData => ({
+  revenus: blankRows(5),
+  variables: blankRows(12),
+  fixes: blankRows(10),
+  credits: blankRows(5),
+  notes: "",
+});
+export const blankBudgetRow = (): BudgetRow => ({ date: "", label: "", amount: "" });
+
 export interface JournalEntry {
   mood?: string;
   intention?: string;
@@ -60,6 +84,7 @@ export interface PlannerState {
   moonIntentions: Record<string, string>;
   projects: Record<string, ProjectData>;
   events: KeyDate[];
+  budgets: Record<string, BudgetData>;
 }
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
@@ -88,6 +113,7 @@ const DEFAULT_STATE: PlannerState = {
   moonIntentions: {},
   projects: {},
   events: [],
+  budgets: {},
 };
 
 let cache: PlannerState | null = null;

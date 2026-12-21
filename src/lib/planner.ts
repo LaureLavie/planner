@@ -63,3 +63,9 @@ export function currentWeekSlug(today = new Date()): string {
   const found = weeks.find((w) => w.debut <= iso && iso <= w.fin && w.role_occurrence !== "duplicata");
   return weekToSlug((found ?? weeks[1]).occurrence_id);
 }
+
+/** Google Sheet du budget (le partage doit rester « Restreint » côté Google : seul ton compte y accède). */
+export const BUDGET_SHEET_URL = "https://docs.google.com/spreadsheets/d/1sduGAntxc-dPzu0c1bo4Xh5WmG2624bE6NIZ54BxcQg/edit?usp=sharing";
+
+/** Couleur d'accent du mois (première teinte de la palette). */
+export const monthAccent = (m: Month) => m.cover_page.palette?.[0]?.hex ?? "#904b2e";
