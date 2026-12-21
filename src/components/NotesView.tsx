@@ -15,8 +15,8 @@ const COLLECTIONS: { key: string; title: string }[] = [
 export function NotesView({ plan, freePages, quotes }: { plan: { template: string; label: string; pages: number }[]; freePages: number[]; quotes: Quote[] }) {
   const [tab, setTab] = useState<Tab>("index");
   const tabs: [Tab, string][] = [
-    ["index", "Index & Citations"],
-    ["free", "Notes libres"],
+    ["index", "Citations"],
+    ["free", "Notes"],
     ["collections", "Collections"],
   ];
 
@@ -51,7 +51,7 @@ export function NotesView({ plan, freePages, quotes }: { plan: { template: strin
             ))}
           </div>
           <Card className="flex flex-col gap-gutter-md">
-            <h3 className="font-display text-headline-md text-on-surface">Banque de citations du planner ({quotes.length})</h3>
+            <h3 className="font-display text-headline-md text-on-surface">Banque de citations</h3>
             <div className="grid gap-gutter-md md:grid-cols-2">
               {quotes.map((q) => (
                 <blockquote key={q.id} className="flex flex-col gap-gutter-xs rounded-cell border border-outline-variant bg-surface-low p-gutter-md">
@@ -84,9 +84,9 @@ function FreePages({ pages }: { pages: number[] }) {
         <Card key={p} className="flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between">
             <label htmlFor={`free-${p}`} className="font-sans text-title-md text-on-surface">
-              Page libre {p}
+              Page libre
             </label>
-            <Mono className="text-on-surface-variant">p. {p}</Mono>
+            
           </div>
           <textarea
             id={`free-${p}`}
