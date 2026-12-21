@@ -8,16 +8,16 @@ import type { Quote } from "@/lib/types";
 type Tab = "index" | "free" | "collections";
 
 const COLLECTIONS: { key: string; title: string }[] = [
-  { key: "livres", title: "Lectures & Herbiers 2027" },
-  { key: "rituels", title: "Rituels lunaires & projets" },
+  { key: "livres", title: "Lectures 2027" },
+  { key: "rituels", title: "Rituels 2027" },
 ];
 
 export function NotesView({ plan, freePages, quotes }: { plan: { template: string; label: string; pages: number }[]; freePages: number[]; quotes: Quote[] }) {
   const [tab, setTab] = useState<Tab>("index");
   const tabs: [Tab, string][] = [
-    ["index", "Index & Citations"],
-    ["free", "Notes libres"],
-    ["collections", "Collections & projets"],
+    ["index", "Citations"],
+    ["free", "Notes"],
+    ["collections", "Collections"],
   ];
 
   return (
@@ -43,15 +43,13 @@ export function NotesView({ plan, freePages, quotes }: { plan: { template: strin
             {plan.map((item) => (
               <Card key={item.template} className="flex flex-col gap-gutter-sm">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-headline-md text-on-surface">{item.label}</h3>
-                  <span className="rounded-full bg-surface-container px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant">{item.pages} p.</span>
-                </div>
-                <p className="text-body-sm text-on-surface-variant">Modèle : {item.template}</p>
+                  <h3 className="font-display text-headline-md text-on-surface">{item.label}</h3>                  
+                </div>                
               </Card>
             ))}
           </div>
           <Card className="flex flex-col gap-gutter-md">
-            <h3 className="font-display text-headline-md text-on-surface">Banque de citations du planner ({quotes.length})</h3>
+            <h3 className="font-display text-headline-md text-on-surface">Banque de citations</h3>
             <div className="grid gap-gutter-md md:grid-cols-2">
               {quotes.map((q) => (
                 <blockquote key={q.id} className="flex flex-col gap-gutter-xs rounded-cell border border-outline-variant bg-surface-low p-gutter-md">
@@ -84,9 +82,9 @@ function FreePages({ pages }: { pages: number[] }) {
         <Card key={p} className="flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between">
             <label htmlFor={`free-${p}`} className="font-sans text-title-md text-on-surface">
-              Page libre {p}
+              Page libre
             </label>
-            <Mono className="text-on-surface-variant">p. {p}</Mono>
+            
           </div>
           <textarea
             id={`free-${p}`}
