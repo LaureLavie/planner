@@ -98,7 +98,7 @@ export function Sidebar() {
       const blob = new Blob([exportState()], { type: "application/json" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "planner-2027-sauvegarde.json";
+      link.download = "planner-2027.json";
       link.click();
       URL.revokeObjectURL(link.href);
       setSaveMsg({ ok: true, text: `Enregistré à ${r.time}` });
@@ -152,6 +152,25 @@ export function Sidebar() {
           </button>
         </div>
       </div>
+      
+        <div className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm" data-no-print>
+          <div className="flex items-center gap-gutter-sm">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+              <UserRound size={16} aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-sans text-label-lg text-on-surface">{user?.name || "Mon compte"}</span>
+              <span className="block truncate font-sans text-body-sm text-on-surface-variant">{user?.email}</span>
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="flex items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
+          >
+            <LogOut size={14} /> Se déconnecter
+          </button>
+        </div>
 
       <nav aria-label="Navigation du planner" className={`${open ? "flex" : "hidden"} mt-gutter-lg flex-col gap-gutter-lg lg:flex`}>
         {items.map((group) => (
@@ -198,34 +217,8 @@ export function Sidebar() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm" data-no-print>
-          <div className="flex items-center gap-gutter-sm">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
-              <UserRound size={16} aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate font-sans text-label-lg text-on-surface">{user?.name || "Mon compte"}</span>
-              <span className="block truncate font-sans text-body-sm text-on-surface-variant">{user?.email}</span>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            className="flex items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
-          >
-            <LogOut size={14} /> Se déconnecter
-          </button>
-        </div>
 
         <div className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-body-sm text-on-surface-variant">Pages</span>
-            <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.pages_total} pages</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-body-sm text-on-surface-variant">Semaines</span>
-            <span className="font-mono text-mono-sm tabular text-on-surface">{planner.meta.counts.semaines_iso_uniques} uniques</span>
-          </div>
           <div className="flex gap-gutter-xs pt-gutter-xs" data-no-print>
             <button
               type="button"
