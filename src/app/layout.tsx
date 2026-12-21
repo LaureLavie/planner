@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Sidebar } from "@/components/Sidebar";
+import { AppShell } from "@/components/AppShell";
+import { AuthProvider } from "@/components/AuthProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 // Applique le thème avant le premier rendu pour éviter le flash clair → sombre
-const themeScript = `try{var s=JSON.parse(localStorage.getItem('planner_2027_au_fil_de_la_lune_v1')||'{}');if(s.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
+const themeScript = `try{if(localStorage.getItem('planner_2027_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -18,12 +19,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans antialiased">
-        <div className="flex min-h-screen flex-col lg:flex-row">
-          <Sidebar />
-          <main className="min-w-0 flex-1 p-gutter-md lg:p-gutter-xl">
-            <div className="page-enter mx-auto flex max-w-[1200px] flex-col gap-gutter-lg">{children}</div>
-          </main>
-        </div>
+        <AuthProvider>
+          <AppShell>{children}</AppShell>
+        </AuthProvider>
       </body>
     </html>
   );
