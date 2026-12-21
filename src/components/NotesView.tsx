@@ -8,8 +8,8 @@ import type { Quote } from "@/lib/types";
 type Tab = "index" | "free" | "collections";
 
 const COLLECTIONS: { key: string; title: string }[] = [
-  { key: "livres", title: "Lectures & Herbiers 2027" },
-  { key: "rituels", title: "Rituels lunaires & projets" },
+  { key: "livres", title: "Lectures 2027" },
+  { key: "rituels", title: "Rituels lunaires" },
 ];
 
 export function NotesView({ plan, freePages, quotes }: { plan: { template: string; label: string; pages: number }[]; freePages: number[]; quotes: Quote[] }) {
@@ -17,7 +17,7 @@ export function NotesView({ plan, freePages, quotes }: { plan: { template: strin
   const tabs: [Tab, string][] = [
     ["index", "Index & Citations"],
     ["free", "Notes libres"],
-    ["collections", "Collections & projets"],
+    ["collections", "Collections"],
   ];
 
   return (
@@ -44,9 +44,9 @@ export function NotesView({ plan, freePages, quotes }: { plan: { template: strin
               <Card key={item.template} className="flex flex-col gap-gutter-sm">
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-headline-md text-on-surface">{item.label}</h3>
-                  <span className="rounded-full bg-surface-container px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant">{item.pages} p.</span>
+                  
                 </div>
-                <p className="text-body-sm text-on-surface-variant">Modèle : {item.template}</p>
+                
               </Card>
             ))}
           </div>
