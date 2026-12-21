@@ -12,6 +12,8 @@
     "@fontsource/comfortaa": "^5.3.1",
     "@fontsource/kodchasan": "^5.3.1",
     "@fontsource/parisienne": "^5.3.1",
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30",
     "lucide-react": "^1.94.0",
     "next": "^15.5.31",
     "react": "^19.3.1",
