@@ -8,6 +8,8 @@ import {
   CalendarRange,
   Download,
   LayoutGrid,
+  LogOut,
+  UserRound,
   Menu,
   Moon,
   MoonStar,
@@ -23,7 +25,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { months, planner, weekToSlug, weeks, currentWeekSlug } from "@/lib/planner";
-import { exportState, saveNow, usePlanner } from "@/lib/store";
+import { useAuth } from "./AuthProvider";
+import { THEME_KEY, exportState, saveNow, usePlanner } from "@/lib/store";
 
 interface NavItem {
   key: string;
@@ -39,6 +42,7 @@ export function Sidebar() {
   const [weekHref, setWeekHref] = useState(`/semaine/${weekToSlug(weeks[1].occurrence_id)}/`);
   const [monthHref, setMonthHref] = useState(`/mois/${months[0].slug}/`);
   const { state, update } = usePlanner();
+  const { user, signOut } = useAuth();
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   // « Aujourd'hui » n'est connu que côté navigateur
@@ -51,6 +55,11 @@ export function Sidebar() {
   // Thème clair/sombre
   useEffect(() => {
     document.documentElement.classList.toggle("dark", state.theme === "dark");
+    try {
+      window.localStorage.setItem(THEME_KEY, state.theme);
+    } catch {
+      /* stockage indisponible */
+    }
   }, [state.theme]);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -187,6 +196,25 @@ export function Sidebar() {
               );
             })}
           </div>
+        </div>
+
+        <div className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm" data-no-print>
+          <div className="flex items-center gap-gutter-sm">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+              <UserRound size={16} aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-sans text-label-lg text-on-surface">{user?.name || "Mon compte"}</span>
+              <span className="block truncate font-sans text-body-sm text-on-surface-variant">{user?.email}</span>
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="flex items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
+          >
+            <LogOut size={14} /> Se déconnecter
+          </button>
         </div>
 
         <div className="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">

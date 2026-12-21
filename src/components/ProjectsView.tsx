@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Card, Mono } from "./ui";
 import { emptyProject, usePlanner, type ProjectData } from "@/lib/store";
 
-const PAGES = [1, 2, 3, 4, 5]; 
+const PAGES = [95, 96, 97, 98]; // 4 pages « Projets » dans le carnet
 
 export function ProjectsView() {
   const { state, update } = usePlanner();
@@ -34,7 +34,7 @@ export function ProjectsView() {
               onClick={() => setPage(n)}
               className={`max-w-48 truncate rounded-cell px-gutter-md py-gutter-xs font-sans text-label-lg ${page === n ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}
             >
-              {title ? title : `Projet`}
+              {title ? title : `Projet · p. ${n}`}
             </button>
           );
         })}
@@ -43,7 +43,7 @@ export function ProjectsView() {
       <section className="grid gap-gutter-md md:grid-cols-3">
         <Card className="flex flex-col gap-gutter-xs !p-gutter-md md:col-span-2">
           <label htmlFor="p-title" className="font-sans text-label-lg text-primary">
-            Titre du projet
+            Titre du projet / de la collection
           </label>
           <input id="p-title" type="text" value={p.title} placeholder="Mon projet…" onChange={(e) => set((d) => void (d.title = e.target.value))} />
         </Card>

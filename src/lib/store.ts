@@ -89,6 +89,32 @@ export interface PlannerState {
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
 export const STORAGE_KEY = "planner_2027_au_fil_de_la_lune_v1";
+/** Thème (clair/sombre) : clé à part, lue avant l'affichage pour éviter le flash. */
+export const THEME_KEY = "planner_2027_theme";
+
+// Chaque compte a ses propres données dans le navigateur : « <STORAGE_KEY>:<id du compte> ».
+let currentKey: string | null = null;
+
+/**
+ * Appelée à la connexion / déconnexion. Au premier compte qui se connecte, les données déjà saisies
+ * avant la création des comptes (clé historique) lui sont attribuées, puis la clé historique est supprimée.
+ */
+export function setStorageUser(userId: string | null) {
+  currentKey = userId ? `${STORAGE_KEY}:${userId}` : null;
+  try {
+    if (currentKey && window.localStorage.getItem(currentKey) === null) {
+      const legacy = window.localStorage.getItem(STORAGE_KEY);
+      if (legacy !== null) {
+        window.localStorage.setItem(currentKey, legacy);
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+  } catch {
+    /* stockage indisponible */
+  }
+  cache = null;
+  listeners.forEach((l) => l());
+}
 
 const DEFAULT_STATE: PlannerState = {
   ownerName: "",
@@ -120,8 +146,9 @@ let cache: PlannerState | null = null;
 const listeners = new Set<() => void>();
 
 function load(): PlannerState {
+  if (!currentKey) return DEFAULT_STATE;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(currentKey);
     return { ...DEFAULT_STATE, ...(raw ? JSON.parse(raw) : {}) };
   } catch {
     return DEFAULT_STATE;
@@ -137,7 +164,7 @@ const getServerSnapshot = () => DEFAULT_STATE;
 function subscribe(cb: () => void) {
   listeners.add(cb);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (currentKey && e.key === currentKey) {
       cache = load();
       cb();
     }
@@ -152,7 +179,7 @@ function subscribe(cb: () => void) {
 function commit(next: PlannerState) {
   cache = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    if (currentKey) window.localStorage.setItem(currentKey, JSON.stringify(next));
   } catch {
     /* stockage plein ou bloqué : l'état reste en mémoire pour la session */
   }
@@ -185,9 +212,10 @@ export function importState(json: string) {
 export function saveNow(): { ok: boolean; time: string; chars: number } {
   const time = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" }).format(new Date());
   try {
+    if (!currentKey) return { ok: false, time, chars: 0 };
     const json = JSON.stringify(getSnapshot());
-    window.localStorage.setItem(STORAGE_KEY, json);
-    return { ok: window.localStorage.getItem(STORAGE_KEY) === json, time, chars: json.length };
+    window.localStorage.setItem(currentKey, json);
+    return { ok: window.localStorage.getItem(currentKey) === json, time, chars: json.length };
   } catch {
     return { ok: false, time, chars: 0 };
   }
