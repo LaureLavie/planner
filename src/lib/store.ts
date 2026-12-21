@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
 import type { KeyDate } from "./types";
+import { markChanged, startSync, syncNow } from "./sync";
 
 export interface Task {
   text: string;
@@ -114,6 +115,12 @@ export function setStorageUser(userId: string | null) {
   }
   cache = null;
   listeners.forEach((l) => l());
+  const key = currentKey;
+  startSync(
+    userId && key
+      ? { userId, key, onRemote: () => { if (currentKey === key) { cache = load(); listeners.forEach((l) => l()); } } }
+      : null,
+  );
 }
 
 const DEFAULT_STATE: PlannerState = {
@@ -180,6 +187,7 @@ function commit(next: PlannerState) {
   cache = next;
   try {
     if (currentKey) window.localStorage.setItem(currentKey, JSON.stringify(next));
+    markChanged();
   } catch {
     /* stockage plein ou bloqué : l'état reste en mémoire pour la session */
   }
@@ -215,6 +223,7 @@ export function saveNow(): { ok: boolean; time: string; chars: number } {
     if (!currentKey) return { ok: false, time, chars: 0 };
     const json = JSON.stringify(getSnapshot());
     window.localStorage.setItem(currentKey, json);
+    syncNow();
     return { ok: window.localStorage.getItem(currentKey) === json, time, chars: json.length };
   } catch {
     return { ok: false, time, chars: 0 };

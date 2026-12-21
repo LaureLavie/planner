@@ -1,10 +1,14 @@
-import { createAuthClient } from "@neon/auth";
+import { createClient } from "@neon/neon-js";
 
 /** URL publique de ton Neon Auth (Console Neon → Auth → Settings → Project Info → Base URL). */
 export const AUTH_URL = process.env.NEXT_PUBLIC_NEON_AUTH_URL ?? "";
 
-/** null tant que NEXT_PUBLIC_NEON_AUTH_URL n'est pas renseignée (l'appli affiche alors un message de configuration). */
-export const authClient = AUTH_URL ? createAuthClient(AUTH_URL) : null;
+/** null tant que les deux URL Neon ne sont pas renseignées (l'appli affiche alors un message de configuration). */
+/** URL de la Data API (Console Neon → Data API → API URL). */
+const DATA_URL = process.env.NEXT_PUBLIC_NEON_DATA_API_URL ?? "";
+
+export const neon = AUTH_URL && DATA_URL ? createClient({ auth: { url: AUTH_URL }, dataApi: { url: DATA_URL } }) : null;
+export const authClient = neon?.auth ?? null;
 
 export const ALLOW_SIGNUP = process.env.NEXT_PUBLIC_ALLOW_SIGNUP !== "false";
 
