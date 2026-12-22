@@ -20,7 +20,6 @@ export default function YearPage() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-gutter-md lg:col-span-5">
-          <KPI label="Pages" value={planner.meta.counts.pages_total} />
           <KPI label="Semaines" value={planner.meta.counts.semaines_iso_uniques} />
           <KPI label="Jours fériés" value={yo.feries.length} />
           <KPI label="Pleines lunes" value={months.length} />
