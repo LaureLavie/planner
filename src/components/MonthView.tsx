@@ -7,7 +7,7 @@ import { SafeImg } from "./SafeImg";
 import { Card, Mono, Pill, Plate } from "./ui";
 import { IMAGES, fmtFull, fmtShort, weekToSlug } from "@/lib/planner";
 import { EventForm } from "./EventForm";
-import { eventsOn, eventLabel } from "@/lib/events";
+import { agendaEvents, eventsOn, eventLabel } from "@/lib/events";
 import { usePlanner } from "@/lib/store";
 import type { Month } from "@/lib/types";
 
@@ -19,10 +19,11 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
   const img = IMAGES.month(m.index);
   const phases = m.month_page.phases_lune;
   const cp = m.cover_page;
+  const agenda = agendaEvents(state.events, state.projectList);
   const monthEvents = m.month_page.grille
     .flatMap((row) => row.cells)
     .filter((c) => c.dans_mois)
-    .flatMap((c) => eventsOn(state.events, c.date).map((e) => ({ e, date: c.date })));
+    .flatMap((c) => eventsOn(agenda, c.date).map((e) => ({ e, date: c.date })));
 
   return (
     <>
@@ -138,7 +139,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
                     const pont = cell.marques.includes("pont");
                     const moon = phases.find((p) => p.date === cell.date);
                     const tasks = state.dayTasks[cell.date] ?? [];
-                    const evs = cell.dans_mois ? eventsOn(state.events, cell.date) : [];
+                    const evs = cell.dans_mois ? eventsOn(agenda, cell.date) : [];
                     const done = tasks.filter((t) => t.done).length;
                     const bg = !cell.dans_mois
                       ? "bg-surface-container text-on-surface-variant opacity-55"

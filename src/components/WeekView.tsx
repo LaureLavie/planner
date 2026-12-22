@@ -4,7 +4,7 @@ import { useState } from "react";
 import { X, Plus } from "lucide-react";
 import { MoonIcon } from "./MoonIcon";
 import { Card, Mono, Pill } from "./ui";
-import { eventLabel, eventsOn } from "@/lib/events";
+import { agendaEvents, eventLabel, eventsOn } from "@/lib/events";
 import { usePlanner } from "@/lib/store";
 import type { Quote, Week } from "@/lib/types";
 
@@ -107,7 +107,7 @@ function DayCard({ day }: { day: Week["days"][number] }) {
   const [draft, setDraft] = useState("");
   const tasks = state.dayTasks[day.date] ?? [];
 
-  const keyDates = eventsOn(state.events, day.date);
+  const keyDates = eventsOn(agendaEvents(state.events, state.projectList), day.date);
 
   const add = (e?: React.FormEvent) => {
     e?.preventDefault();

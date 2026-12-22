@@ -97,6 +97,23 @@ export interface MoodCollection {
   items: MoodItem[];
 }
 
+export interface ProjectStep {
+  id: string;
+  text: string;
+  detail: string;
+  due: string; // date butoir (YYYY-MM-DD), facultative
+  done: boolean;
+}
+export interface Project {
+  id: string;
+  title: string;
+  deadline: string;
+  objective: string;
+  steps: ProjectStep[];
+  resources: string[];
+  review: string; // suivi & bilan
+}
+
 export interface PlannerState {
   ownerName: string;
   theme: "light" | "dark";
@@ -118,6 +135,8 @@ export interface PlannerState {
   quoteEdits: Record<string, Quote | null>; // citations de la banque modifiées, ou supprimées (null)
   myQuotes: Quote[];
   notesMigrated: boolean;
+  projectList: Project[];
+  projectsMigrated: boolean;
 }
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
@@ -185,13 +204,15 @@ const DEFAULT_STATE: PlannerState = {
   quoteEdits: {},
   myQuotes: [],
   notesMigrated: false,
+  projectList: [],
+  projectsMigrated: false,
 };
 
 let cache: PlannerState | null = null;
 const listeners = new Set<() => void>();
 
 /** Reprend les anciennes « pages libres » et listes à cocher dans les nouvelles notes et collections. */
-function migrate(s: PlannerState): PlannerState {
+function migrateNotes(s: PlannerState): PlannerState {
   if (s.notesMigrated) return s;
   const titles: Record<string, string> = { livres: "Lectures 2027", rituels: "Rituels 2027" };
   return {
@@ -208,11 +229,30 @@ function migrate(s: PlannerState): PlannerState {
   };
 }
 
+/** Reprend les 5 anciennes pages projet (10 étapes fixes) dans la liste de projets libre. */
+function migrateProjects(s: PlannerState): PlannerState {
+  if (s.projectsMigrated) return s;
+  const old = Object.entries(s.projects)
+    .filter(([, p]) => p.title?.trim() || p.objective?.trim() || p.deadline || p.steps?.some((x) => x.text.trim()))
+    .map(([k, p]): Project => ({
+      id: `p${k}`,
+      title: p.title ?? "",
+      deadline: p.deadline ?? "",
+      objective: p.objective ?? "",
+      steps: (p.steps ?? []).filter((x) => x.text.trim()).map((x, i) => ({ id: `p${k}s${i}`, text: x.text, detail: "", due: "", done: x.done })),
+      resources: (p.resources ?? []).filter((r) => r.trim()),
+      review: p.review ?? "",
+    }));
+  return { ...s, projectsMigrated: true, projectList: [...s.projectList, ...old] };
+}
+
+const migrate = (s: PlannerState) => migrateProjects(migrateNotes(s));
+
 function load(): PlannerState {
   if (!currentKey) return DEFAULT_STATE;
   try {
     const raw = window.localStorage.getItem(currentKey);
-    if (!raw) return { ...DEFAULT_STATE, notesMigrated: true };
+    if (!raw) return { ...DEFAULT_STATE, notesMigrated: true, projectsMigrated: true };
     return migrate({ ...DEFAULT_STATE, ...JSON.parse(raw) });
   } catch {
     return DEFAULT_STATE;
