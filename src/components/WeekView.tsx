@@ -5,10 +5,13 @@ import { X, Plus } from "lucide-react";
 import { MoonIcon } from "./MoonIcon";
 import { Card, Mono, Pill } from "./ui";
 import { agendaEvents, eventLabel, eventsOn } from "@/lib/events";
-import { usePlanner } from "@/lib/store";
+import { usePlanner, type WeekData } from "@/lib/store";
 import type { Quote, Week } from "@/lib/types";
 
-const EMPTY = { priorities: ["", "", ""], goals: "", notes: "" };
+const EMPTY: WeekData = { priorities: ["", "", ""], goals: "", notes: "", review: "" };
+const lab = "font-sans text-label-sm text-on-surface-variant";
+const rm = "shrink-0 text-on-surface-variant hover:text-error";
+const addLink = "self-start font-sans text-label-lg text-primary hover:underline";
 
 export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week; quote: Quote | null; monthSlug: string; monthName: string }) {
   const { state, update } = usePlanner();
@@ -16,7 +19,13 @@ export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week;
   const wd = state.weekData[w.occurrence_id] ?? EMPTY;
   const grat = state.gratitude[w.occurrence_id] ?? ["", "", ""];
 
-  const setWeek = (fn: (d: typeof EMPTY) => void) =>
+  const setGrat = (fn: (g: string[]) => void) =>
+    update((s) => {
+      const g = s.gratitude[w.occurrence_id] ?? ["", "", ""];
+      fn(g);
+      s.gratitude[w.occurrence_id] = g;
+    });
+  const setWeek = (fn: (d: WeekData) => void) =>
     update((s) => {
       const cur = s.weekData[w.occurrence_id] ?? structuredClone(EMPTY);
       fn(cur);
@@ -50,17 +59,14 @@ export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week;
         </Card>
 
         <Card tone="low" className="flex flex-col gap-gutter-sm lg:col-span-4">
-          <h3 className="font-sans text-title-md text-on-surface">Top 3 priorités</h3>
-          {[0, 1, 2].map((i) => (
-            <input
-              key={i}
-              type="text"
-              aria-label={`Priorité ${i + 1}`}
-              placeholder={`Priorité ${i + 1}…`}
-              value={wd.priorities[i] ?? ""}
-              onChange={(e) => setWeek((d) => void (d.priorities[i] = e.target.value))}
-            />
+          <h3 className="font-sans text-title-md text-on-surface">Priorités de la semaine</h3>
+          {wd.priorities.map((pr, i) => (
+            <div key={i} className="flex items-center gap-gutter-xs">
+              <input type="text" aria-label={`Priorité ${i + 1}`} placeholder={`Priorité ${i + 1}…`} value={pr} onChange={(e) => setWeek((d) => void (d.priorities[i] = e.target.value))} />
+              <button type="button" aria-label={`Supprimer la priorité ${i + 1}`} onClick={() => setWeek((d) => void d.priorities.splice(i, 1))} className={rm}><X size={14} /></button>
+            </div>
           ))}
+          <button type="button" onClick={() => setWeek((d) => void d.priorities.push(""))} className={addLink}>+ Ajouter une priorité</button>
         </Card>
       </div>
 
@@ -69,35 +75,31 @@ export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week;
           <DayCard key={day.date} day={day} />
         ))}
 
-        <Card tone="low" className="flex flex-col gap-gutter-sm !p-gutter-md">
-          <h4 className="font-sans text-title-md text-on-surface">Bilan & Gratitude</h4>
-          <label htmlFor="week-goals" className="font-sans text-label-sm text-on-surface-variant">
-            Objectifs de la semaine
-          </label>
-          <textarea id="week-goals" rows={2} placeholder="Cap de la semaine…" value={wd.goals} onChange={(e) => setWeek((d) => void (d.goals = e.target.value))} />
-          <label htmlFor="week-notes" className="font-sans text-label-sm text-on-surface-variant">
-            Notes libres
-          </label>
-          <textarea id="week-notes" rows={2} placeholder="Pensées, idées…" value={wd.notes} onChange={(e) => setWeek((d) => void (d.notes = e.target.value))} />
-          <span className="font-sans text-label-sm text-on-surface-variant">3 gratitudes</span>
-          {[0, 1, 2].map((i) => (
-            <input
-              key={i}
-              type="text"
-              aria-label={`Gratitude ${i + 1}`}
-              placeholder={`Gratitude ${i + 1}…`}
-              value={grat[i] ?? ""}
-              onChange={(e) =>
-                update((s) => {
-                  const g = s.gratitude[w.occurrence_id] ?? ["", "", ""];
-                  g[i] = e.target.value;
-                  s.gratitude[w.occurrence_id] = g;
-                })
-              }
-            />
-          ))}
-        </Card>
       </div>
+
+      <Card tone="low" className="flex flex-col gap-gutter-md">
+        <h3 className="font-sans text-title-md text-on-surface">Bilan &amp; Gratitude</h3>
+        <div className="grid gap-gutter-md md:grid-cols-2">
+          <div className="flex flex-col gap-gutter-sm">
+            <label htmlFor="week-goals" className={lab}>Objectifs de la semaine</label>
+            <textarea id="week-goals" rows={3} placeholder="Cap de la semaine…" value={wd.goals} onChange={(e) => setWeek((d) => void (d.goals = e.target.value))} />
+            <label htmlFor="week-notes" className={lab}>Notes libres</label>
+            <textarea id="week-notes" rows={3} placeholder="Pensées, idées…" value={wd.notes} onChange={(e) => setWeek((d) => void (d.notes = e.target.value))} />
+          </div>
+          <div className="flex flex-col gap-gutter-sm">
+            <label htmlFor="week-review" className={lab}>Bilan de la semaine</label>
+            <textarea id="week-review" rows={3} placeholder="Ce qui a marché, ce que j'ajuste…" value={wd.review ?? ""} onChange={(e) => setWeek((d) => void (d.review = e.target.value))} />
+            <span className={lab}>Gratitudes</span>
+            {grat.map((g, i) => (
+              <div key={i} className="flex items-center gap-gutter-xs">
+                <input type="text" aria-label={`Gratitude ${i + 1}`} placeholder={`Gratitude ${i + 1}…`} value={g} onChange={(e) => setGrat((a) => void (a[i] = e.target.value))} />
+                <button type="button" aria-label={`Supprimer la gratitude ${i + 1}`} onClick={() => setGrat((a) => void a.splice(i, 1))} className={rm}><X size={14} /></button>
+              </div>
+            ))}
+            <button type="button" onClick={() => setGrat((a) => void a.push(""))} className={addLink}>+ Ajouter une gratitude</button>
+          </div>
+        </div>
+      </Card>
     </>
   );
 }
@@ -159,14 +161,10 @@ function DayCard({ day }: { day: Week["days"][number] }) {
         {tasks.length === 0 && <p className="text-body-sm italic text-on-surface-variant">Aucune tâche planifiée</p>}
         {tasks.map((t, idx) => (
           <div key={idx} className="flex items-center justify-between gap-gutter-xs border-b border-outline-variant py-gutter-xs last:border-b-0">
-            <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-gutter-xs">
-              <input
-                type="checkbox"
-                checked={t.done}
-                onChange={() => update((s) => void (s.dayTasks[day.date][idx].done = !s.dayTasks[day.date][idx].done))}
-              />
-              <span className={`text-body-sm text-on-surface ${t.done ? "line-through opacity-60" : ""}`}>{t.text}</span>
-            </label>
+            <div className="flex min-w-0 flex-1 items-center gap-gutter-xs">
+              <input type="checkbox" aria-label="Tâche terminée" checked={t.done} onChange={() => update((s) => void (s.dayTasks[day.date][idx].done = !s.dayTasks[day.date][idx].done))} />
+              <input type="text" aria-label={`Tâche ${idx + 1}`} value={t.text} className={t.done ? "line-through opacity-60" : ""} onChange={(e) => update((s) => void (s.dayTasks[day.date][idx].text = e.target.value))} />
+            </div>
             <button
               type="button"
               aria-label="Supprimer la tâche"

@@ -16,6 +16,13 @@ export interface WeekData {
   priorities: string[];
   goals: string;
   notes: string;
+  review?: string; // bilan de la semaine
+}
+
+/** Objectifs (cochables) et notes du mois : listes libres, remplacent les deux zones de texte. */
+export interface MonthLists {
+  goals: Task[];
+  notes: string[];
 }
 export interface ProjectData {
   title: string;
@@ -135,6 +142,7 @@ export interface PlannerState {
   quoteEdits: Record<string, Quote | null>; // citations de la banque modifiées, ou supprimées (null)
   myQuotes: Quote[];
   notesMigrated: boolean;
+  monthLists: Record<string, MonthLists>;
   projectList: Project[];
   projectsMigrated: boolean;
 }
@@ -204,6 +212,7 @@ const DEFAULT_STATE: PlannerState = {
   quoteEdits: {},
   myQuotes: [],
   notesMigrated: false,
+  monthLists: {},
   projectList: [],
   projectsMigrated: false,
 };

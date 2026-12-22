@@ -84,7 +84,7 @@ export function KeyDatesView() {
   );
 }
 
-function EventDialog({ initial, onClose }: { initial: Partial<KeyDate>; onClose: () => void }) {
+export function EventDialog({ initial, onClose }: { initial: Partial<KeyDate>; onClose: () => void }) {
   const { update } = usePlanner();
   const [kind, setKind] = useState<EventKind>(initial.kind ?? "anniversaire");
   const [title, setTitle] = useState(initial.title ?? "");

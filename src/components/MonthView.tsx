@@ -1,21 +1,37 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Wallet } from "lucide-react";
+import { Plus, Wallet, X } from "lucide-react";
 import { MoonIcon } from "./MoonIcon";
 import { SafeImg } from "./SafeImg";
 import { Card, Mono, Pill, Plate } from "./ui";
 import { IMAGES, fmtFull, fmtShort, weekToSlug } from "@/lib/planner";
-import { EventForm } from "./EventForm";
+import { EventDialog } from "./KeyDatesView";
 import { agendaEvents, eventsOn, eventLabel } from "@/lib/events";
-import { usePlanner } from "@/lib/store";
-import type { Month } from "@/lib/types";
+import { usePlanner, type MonthLists } from "@/lib/store";
+import type { KeyDate, Month } from "@/lib/types";
 
+const addBtn = "rounded-full p-gutter-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface";
+const rm = "shrink-0 text-on-surface-variant hover:text-error";
+const addLink = "self-start font-sans text-label-lg text-primary hover:underline";
 const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurrence_id: string; label: string; plage: string }[] }) {
   const [tab, setTab] = useState<"calendar" | "cover">("calendar");
   const { state, update } = usePlanner();
+  const [dlg, setDlg] = useState<Partial<KeyDate> | null>(null);
+  // Anciennes zones de texte (objectifs une par ligne, notes) reprises dans les nouvelles listes à la première modification.
+  const legacy = (s: typeof state): MonthLists => ({
+    goals: (s.monthGoals[m.ym] ?? "").split("\n").map((t) => t.trim()).filter(Boolean).map((text) => ({ text, done: false })),
+    notes: (s.monthNotes[m.ym] ?? "").trim() ? [s.monthNotes[m.ym]] : [],
+  });
+  const ml = state.monthLists[m.ym] ?? legacy(state);
+  const setML = (fn: (l: MonthLists) => void) =>
+    update((s) => {
+      const cur = s.monthLists[m.ym] ?? legacy(s);
+      fn(cur);
+      s.monthLists[m.ym] = cur;
+    });
   const img = IMAGES.month(m.index);
   const phases = m.month_page.phases_lune;
   const cp = m.cover_page;
@@ -226,50 +242,56 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
             </Card>
 
             <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
-              <h4 className="font-sans text-title-md text-on-surface">Mes dates clés</h4>
+              <div className="flex items-center justify-between">
+                <h4 className="font-sans text-title-md text-on-surface">Mes dates clés</h4>
+                <button type="button" data-no-print aria-label="Ajouter une date clé" onClick={() => setDlg({ date: m.debut })} className={addBtn}><Plus size={16} /></button>
+              </div>
               {monthEvents.length === 0 ? (
                 <p className="text-body-sm text-on-surface-variant">Aucun anniversaire ni rendez-vous ce mois-ci.</p>
               ) : (
-                monthEvents.map(({ e, date }) => (
-                  <div key={e.id + date} className="flex items-start justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0">
-                    <Mono className="shrink-0 text-secondary">{fmtShort(date)}</Mono>
-                    <span className="text-right text-body-sm text-on-surface">{eventLabel(e)}</span>
-                  </div>
-                ))
+                monthEvents.map(({ e, date }) => {
+                  const cls = "flex items-start justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0";
+                  const row = (
+                    <>
+                      <Mono className="shrink-0 text-secondary">{fmtShort(date)}</Mono>
+                      <span className="text-right text-body-sm text-on-surface">{eventLabel(e)}</span>
+                    </>
+                  );
+                  return e.id.startsWith("pj-") || e.id.startsWith("ps-") ? (
+                    <div key={e.id + date} className={cls}>{row}</div>
+                  ) : (
+                    <button key={e.id + date} type="button" aria-label={`Modifier ${e.title}`} onClick={() => setDlg(e)} className={`${cls} w-full text-left hover:bg-surface-container`}>{row}</button>
+                  );
+                })
               )}
-              <details data-no-print className="pt-gutter-xs">
-                <summary className="cursor-pointer font-sans text-label-lg text-primary">+ Ajouter une date clé</summary>
-                <div className="pt-gutter-sm">
-                  <EventForm defaultDate={m.debut} />
-                </div>
-              </details>
             </Card>
 
             <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
-              <label htmlFor="month-goal" className="font-sans text-title-md text-on-surface">
-                Objectifs du mois
-              </label>
-              <textarea
-                id="month-goal"
-                rows={3}
-                placeholder={`Vos intentions pour ${m.nom}…`}
-                value={state.monthGoals[m.ym] ?? ""}
-                onChange={(e) => update((d) => void (d.monthGoals[m.ym] = e.target.value))}
-              />
-              <label htmlFor="month-note" className="font-sans text-label-lg text-on-surface">
-                Notes
-              </label>
-              <textarea
-                id="month-note"
-                rows={3}
-                placeholder="Idées, rendez-vous, lectures…"
-                value={state.monthNotes[m.ym] ?? ""}
-                onChange={(e) => update((d) => void (d.monthNotes[m.ym] = e.target.value))}
-              />
+              <h4 className="font-sans text-title-md text-on-surface">Objectifs du mois</h4>
+              {ml.goals.map((g, i) => (
+                <div key={i} className="flex items-center gap-gutter-xs">
+                  <input type="checkbox" aria-label={`Objectif ${i + 1} atteint`} checked={g.done} onChange={() => setML((l) => void (l.goals[i].done = !l.goals[i].done))} />
+                  <input type="text" aria-label={`Objectif ${i + 1}`} placeholder={`Une intention pour ${m.nom}…`} value={g.text} className={g.done ? "line-through opacity-60" : ""} onChange={(e) => setML((l) => void (l.goals[i].text = e.target.value))} />
+                  <button type="button" aria-label={`Supprimer l'objectif ${i + 1}`} onClick={() => setML((l) => void l.goals.splice(i, 1))} className={rm}><X size={14} /></button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setML((l) => void l.goals.push({ text: "", done: false }))} className={addLink}>+ Ajouter un objectif</button>
+            </Card>
+
+            <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
+              <h4 className="font-sans text-title-md text-on-surface">Notes</h4>
+              {ml.notes.map((n, i) => (
+                <div key={i} className="flex items-start gap-gutter-xs">
+                  <textarea aria-label={`Note ${i + 1}`} rows={2} placeholder="Idées, rendez-vous, lectures…" value={n} onChange={(e) => setML((l) => void (l.notes[i] = e.target.value))} />
+                  <button type="button" aria-label={`Supprimer la note ${i + 1}`} onClick={() => setML((l) => void l.notes.splice(i, 1))} className={`${rm} mt-gutter-xs`}><X size={14} /></button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setML((l) => void l.notes.push(""))} className={addLink}>+ Ajouter une note</button>
             </Card>
           </div>
         </div>
       )}
+      {dlg && <EventDialog key={dlg.id ?? "new"} initial={dlg} onClose={() => setDlg(null)} />}
     </>
   );
 }
