@@ -12,6 +12,7 @@ import {
   UserRound,
   Menu,
   Moon,
+  Droplets,
   MoonStar,
   NotebookPen,
   PenLine,
@@ -84,6 +85,7 @@ export function Sidebar() {
       title: "Au fil de la lune",
       links: [
         { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
+        { key: "cycle", href: "/cycle/", label: "Cycle & Lune", icon: Droplets, match: (p) => p.startsWith("/cycle") },
         { key: "projects", href: "/projects/", label: "Mes Projets", icon: FolderKanban, match: (p) => p.startsWith("/projects") },
         { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
       ],

@@ -71,6 +71,13 @@ export interface JournalEntry {
   gratitudes?: string[];
 }
 
+export interface CycleData {
+  starts: string[]; // premiers jours de règles (YYYY-MM-DD)
+  cycleLength: number;
+  periodLength: number;
+  dayNotes: Record<string, string>;
+}
+
 export interface PlannerState {
   ownerName: string;
   theme: "light" | "dark";
@@ -86,6 +93,7 @@ export interface PlannerState {
   projects: Record<string, ProjectData>;
   events: KeyDate[];
   budgets: Record<string, BudgetData>;
+  cycle: CycleData;
 }
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
@@ -147,6 +155,7 @@ const DEFAULT_STATE: PlannerState = {
   projects: {},
   events: [],
   budgets: {},
+  cycle: { starts: [], cycleLength: 28, periodLength: 5, dayNotes: {} },
 };
 
 let cache: PlannerState | null = null;
