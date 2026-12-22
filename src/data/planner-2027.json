@@ -14538,6 +14538,216 @@
       "auteur": "Rainer Maria Rilke",
       "source": "Lettres à un jeune poète, 1903 (lettre 4) — trad. libre",
       "statut": "attestee"
+    },
+      {
+      "id": "Q27",
+      "text": "Si vous pensez comprendre la mécanique quantique, c'est que vous ne la comprenez pas.",
+      "auteur": "Richard Feynman",
+      "source": "The Character of Physical Law, 1965 (paraphrase courante) — trad. libre",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q28",
+      "text": "Tout ce que nous appelons réel est fait de choses qui ne peuvent être considérées comme réelles.",
+      "auteur": "Niels Bohr",
+      "source": "attribuée (variante de ses propos sur la réalité atomique) — trad. libre",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q29",
+      "text": "Dieu ne joue pas aux dés avec l'univers.",
+      "auteur": "Albert Einstein",
+      "source": "lettre à Max Born, 4 décembre 1926 (formulation originale : « ne joue pas aux dés ») — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q30",
+      "text": "Ce que nous observons n'est pas la nature elle-même, mais la nature exposée à notre méthode de questionnement.",
+      "auteur": "Werner Heisenberg",
+      "source": "Physique et Philosophie, 1958 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q31",
+      "text": "La science ne peut pas résoudre le mystère ultime de la nature. Et cela parce que, en dernière analyse, nous faisons nous-mêmes partie du mystère que nous essayons de résoudre.",
+      "auteur": "Max Planck",
+      "source": "Where Is Science Going?, 1932 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q32",
+      "text": "L'énergie est éternellement créatrice, éternellement en mouvement.",
+      "auteur": "William Blake",
+      "source": "paraphrase de « L'énergie est un éternel délice », Le Mariage du Ciel et de l'Enfer, 1790",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q33",
+      "text": "L'univers n'est pas seulement plus étrange que nous ne le supposons, il est plus étrange que nous ne pouvons le supposer.",
+      "auteur": "J. B. S. Haldane",
+      "source": "Possible Worlds, 1927 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q34",
+      "text": "Celui qui n'est pas choqué par la théorie quantique ne l'a pas comprise.",
+      "auteur": "Niels Bohr",
+      "source": "rapportée par Werner Heisenberg dans La Partie et le Tout, 1969 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q35",
+      "text": "Il existe une force motrice plus puissante que la vapeur, l'électricité et l'énergie atomique : la volonté.",
+      "auteur": "Albert Einstein",
+      "source": "attribution très répandue sur internet, aucune source primaire identifiée",
+      "statut": "attribution_douteuse"
+    },
+    {
+      "id": "Q36",
+      "text": "La tâche n'est pas tant de voir ce que personne n'a encore vu, mais de penser ce que personne n'a encore pensé à propos de ce que tout le monde voit.",
+      "auteur": "Erwin Schrödinger",
+      "source": "attribuée à Schrödinger (proche d'une idée d'Arthur Schopenhauer)",
+      "statut": "attribution_douteuse"
+    },
+    {
+      "id": "Q37",
+      "text": "Tout est énergie et c'est là tout ce qu'il y a à comprendre. Aligne-toi à la fréquence de la réalité que tu souhaites.",
+      "auteur": "Albert Einstein",
+      "source": "citation apocryphe attribuée à Einstein (en réalité issue de Darryl Anka / Bashar)",
+      "statut": "attribution_douteuse"
+    },
+    {
+      "id": "Q38",
+      "text": "Je considère la conscience comme fondamentale. Je considère la matière comme dérivée de la conscience.",
+      "auteur": "Max Planck",
+      "source": "entretien dans The Observer, 25 janvier 1931 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q39",
+      "text": "Lorsque vous changez la façon dont vous regardez les choses, les choses que vous regardez changent.",
+      "auteur": "Max Planck",
+      "source": "souvent attribuée à Planck, plus probablement popularisée par Wayne Dyer",
+      "statut": "attribution_douteuse"
+    },
+    {
+      "id": "Q40",
+      "text": "La lumière est le messager de l'énergie dans l'univers.",
+      "auteur": "James Clerk Maxwell",
+      "source": "attribution libre résumant ses travaux sur l'électromagnétisme",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q41",
+      "text": "La créativité, c'est l'intelligence qui s'amuse.",
+      "auteur": "Albert Einstein",
+      "source": "aucune source primaire connue, attribution apocryphe fréquente",
+      "statut": "attribution_douteuse"
+    },
+    {
+      "id": "Q42",
+      "text": "L'inspiration existe, mais il faut qu'elle vous trouve au travail.",
+      "auteur": "Pablo Picasso",
+      "source": "attribuée à Picasso, variante d'un mot de Charles Baudelaire",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q43",
+      "text": "L'univers est fait d'histoires, pas d'atomes.",
+      "auteur": "Muriel Rukeyser",
+      "source": "The Speed of Darkness, 1968 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q44",
+      "text": "Dans les profondeurs du vide, il n'y a pas de néant, mais une mer bouillonnante de possibilités.",
+      "auteur": "David Bohm",
+      "source": "paraphrase inspirée de La Plénitude de l'univers (Wholeness and the Implicate Order), 1980",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q45",
+      "text": "Le savoir est limité, l'imagination encercle le monde.",
+      "auteur": "Albert Einstein",
+      "source": "entretien, The Saturday Evening Post, 26 octobre 1929 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q46",
+      "text": "L'énergie suit l'attention.",
+      "auteur": "James Redfield",
+      "source": "formule issue du courant New Age (La Prophétie des Andes, 1993, et traditions Huna)",
+      "statut": "a_reverifier"
+    },
+    {
+      "id": "Q47",
+      "text": "L'énergie est un éternel délice.",
+      "auteur": "William Blake",
+      "source": "Le Mariage du Ciel et de l'Enfer (The Marriage of Heaven and Hell), 1790 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q48",
+      "text": "Tout ce que la nature a de réel est invisible à nos yeux ; mais le cœur peut le voir.",
+      "auteur": "Erwin Schrödinger",
+      "source": "Qu'est-ce que la vie ? (What Is Life?), 1944 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q49",
+      "text": "L'univers ne porte pas un regard indifférent sur nos existences.",
+      "auteur": "Hubert Reeves",
+      "source": "Patience dans l'azur, 1981",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q50",
+      "text": "L'imagination est l'œil de l'âme.",
+      "auteur": "Joseph Joubert",
+      "source": "Pensées (posthume, 1838)",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q51",
+      "text": "Les faits sont les résultats d'un processus que nous ne voyons pas.",
+      "auteur": "Henri Poincaré",
+      "source": "La Science et l'Hypothèse, 1902",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q52",
+      "text": "Ce qui ne nous tue pas nous rend plus fort.",
+      "auteur": "Friedrich Nietzsche",
+      "source": "Crépuscule des idoles, Maximes et flèches, 1888 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q53",
+      "text": "Pour inventer, il faut une bonne imagination et un tas de bric-à-brac.",
+      "auteur": "Thomas Edison",
+      "source": "carnet de notes / propos rapportés, début XXe siècle — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q54",
+      "text": "La nature aime à se cacher.",
+      "auteur": "Héraclite",
+      "source": "Fragments (fr. 123, Diels-Kranz) — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q55",
+      "text": "L'âme a la couleur de vos pensées.",
+      "auteur": "Marc Aurèle",
+      "source": "Pensées pour moi-même, V, 16 — trad. libre",
+      "statut": "attestee"
+    },
+    {
+      "id": "Q56",
+      "text": "Il y a plus de choses dans le ciel et sur la terre, Horatio, que n'en rêve votre philosophie.",
+      "auteur": "William Shakespeare",
+      "source": "Hamlet, acte I, scène 5, v. 166-167 — trad. libre",
+      "statut": "attestee"
     }
   ],
   "templates": {
