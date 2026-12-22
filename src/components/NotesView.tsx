@@ -1,6 +1,7 @@
 "use client";
-import { ArrowLeft, ArrowRight, LayoutGrid, NotebookPen, Pencil, Plus, Quote as QuoteIcon, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { SafeImg } from "./SafeImg";
 import { Card } from "./ui";
 import { uid, usePlanner, type MoodCollection } from "@/lib/store";
 import type { Quote } from "@/lib/types";
@@ -32,9 +33,9 @@ export function NotesView({ quotes }: { quotes: Quote[] }) {
   const [view, setView] = useState<View | null>(null);
   const nQuotes = quotes.filter((q) => state.quoteEdits[q.id] !== null).length + state.myQuotes.length;
   const cards = [
-    { key: "citations" as const, title: "Citations", text: "Les phrases qui t'inspirent : ajoute-les, corrige-les, retire celles qui ne te parlent plus.", count: pl(nQuotes, "citation"), cta: "Ouvrir mes citations", Icon: QuoteIcon },
-    { key: "notes" as const, title: "Notes", text: "Écris librement : un titre, un texte, tes idées du moment.", count: pl(state.notes.length, "note"), cta: "Ouvrir mes notes", Icon: NotebookPen },
-    { key: "collections" as const, title: "Collections", text: "Des vues d'ensemble façon moodboard, avec chaque élément détaillé : tes intentions, tes envies, tes idées.", count: pl(state.moodboards.length, "collection"), cta: "Ouvrir mes collections", Icon: LayoutGrid },
+    { key: "citations" as const, title: "Citations", text: "Les phrases qui t'inspirent : ajoute-les, corrige-les, retire celles qui ne te parlent plus.", count: pl(nQuotes, "citation"), cta: "Ouvrir mes citations", img: "/images/notes-citations.jpg" },
+    { key: "notes" as const, title: "Notes", text: "Écris librement : un titre, un texte, tes idées du moment.", count: pl(state.notes.length, "note"), cta: "Ouvrir mes notes", img: "/images/notes-notes.jpg" },
+    { key: "collections" as const, title: "Collections", text: "Des vues d'ensemble façon moodboard, avec chaque élément détaillé : tes intentions, tes envies, tes idées.", count: pl(state.moodboards.length, "collection"), cta: "Ouvrir mes collections", img: "/images/notes-collections.jpg" },
   ];
 
   if (view)
@@ -49,11 +50,11 @@ export function NotesView({ quotes }: { quotes: Quote[] }) {
 
   return (
     <div className="mt-gutter-lg grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
-      {cards.map(({ key, title, text, count, cta, Icon }) => (
+      {cards.map(({ key, title, text, count, cta, img }) => (
         <article key={key} className="flex flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-lowest">
-          <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setView(key)} className="flex aspect-[4/3] flex-col items-center justify-center gap-gutter-sm bg-gradient-to-br from-sage-soft via-gold-soft to-secondary-container text-primary">
-            <Icon size={44} strokeWidth={1.4} />
-            <span className="font-display text-headline-lg">{title}</span>
+          <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setView(key)} className="group relative block aspect-[3/4] overflow-hidden bg-gradient-to-br from-sage-soft via-gold-soft to-secondary-container">
+            <SafeImg src={img} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/85 via-primary/40 to-transparent px-gutter-md pb-gutter-md pt-gutter-xl text-left font-display text-headline-md text-on-primary">{title}</span>
           </button>
           <div className="flex flex-1 flex-col gap-gutter-md p-gutter-md">
             <p className="text-body-sm text-on-surface-variant text-pretty">{text}</p>
