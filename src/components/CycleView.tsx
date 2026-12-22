@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { MoonIcon } from "./MoonIcon";
 import { Card, Mono, Pill } from "./ui";
-import { ARCHETYPES, addDays, cycleLen, dayInfo, nearestPhase, type CyclePhase } from "@/lib/cycle";
+import { ARCHETYPES, addDays, cycleLen, dayInfo, longFr, moonOn, nearestPhase, periodLen, projection, shortFr, type CyclePhase } from "@/lib/cycle";
 import { allPhases, fmtFull, months } from "@/lib/planner";
 import { usePlanner } from "@/lib/store";
 
@@ -15,9 +15,11 @@ const STYLE: Record<CyclePhase, string> = {
   luteale: "bg-surface-low border-outline-variant",
 };
 const LABEL: Record<CyclePhase, string> = { regles: "Règles", folliculaire: "Phase folliculaire", ovulation: "Fenêtre d'ovulation", luteale: "Phase lutéale" };
+const diffOv = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 const gap = (g: number) => (g === 0 ? "le jour même" : g > 0 ? `${g} j après` : `${-g} j avant`);
 const field = "flex flex-col gap-gutter-xs";
 const lab = "font-sans text-label-sm text-on-surface-variant";
+const td = "px-gutter-sm py-gutter-xs font-sans text-body-sm text-on-surface tabular";
 
 export function CycleView() {
   const { state, update } = usePlanner();
@@ -29,6 +31,7 @@ export function CycleView() {
   const [sel, setSel] = useState<string | null>(null);
 
   const arch = last ? nearestPhase(last) : null;
+  const rows = projection(c);
   const A = arch ? ARCHETYPES[arch.phase.type] : null;
   const toggleStart = (d: string) =>
     update((s) => {
@@ -72,16 +75,28 @@ export function CycleView() {
           >
             Enregistrer ce début
           </button>
-          {last && (
-            <div className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-3">
-              {[["Dernier début daté", last], ["Ovulation estimée", addDays(last, Math.max(7, cycleLen(c) - 14))], ["Prochaines règles", addDays(last, cycleLen(c))]].map(([k, v]) => (
-                <div key={k} className="rounded-cell border border-outline-variant bg-surface-low p-gutter-sm">
-                  <div className={lab}>{k}</div>
-                  <Mono className="text-mono-md text-on-surface">{fmtFull(v)}</Mono>
-                </div>
-              ))}
-            </div>
-          )}
+          {last && (() => {
+            const next = addDays(last, cycleLen(c));
+            const ov = addDays(last, Math.max(7, cycleLen(c) - 14));
+            const mo = moonOn(ov);
+            const cards = [
+              ["Dernier début daté", longFr(last), `Cycle de ${cycleLen(c)} j · règles ${periodLen(c)} j`],
+              ["Prochaines règles", longFr(next), `${moonOn(next).emoji} ${moonOn(next).name}`],
+              ["Ovulation estimée", longFr(ov), `J${diffOv(last, ov)} · ${mo.emoji} ${mo.name}`],
+              ["Fenêtre fertile", `${shortFr(addDays(ov, -5))} – ${shortFr(addDays(ov, 1))}`, "J-5 à J+1 autour de l'ovulation"],
+            ];
+            return (
+              <div className="grid grid-cols-1 gap-gutter-sm sm:grid-cols-2">
+                {cards.map(([k, v, sub]) => (
+                  <div key={k} className="rounded-cell border border-outline-variant bg-surface-low p-gutter-sm">
+                    <div className={lab}>{k}</div>
+                    <Mono className="text-mono-md text-on-surface">{v}</Mono>
+                    <div className={lab}>{sub}</div>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
         </Card>
 
         <Card className="flex flex-col gap-gutter-md lg:col-span-5">
@@ -113,6 +128,52 @@ export function CycleView() {
           </div>
         </Card>
       </section>
+
+      <section className="flex flex-col gap-gutter-md">
+        <h2 className="font-display text-headline-md text-on-surface">Les 4 lunes du cycle</h2>
+        <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:grid-cols-4">
+          {(["new", "full", "first_quarter", "last_quarter"] as const).map((k) => {
+            const a = ARCHETYPES[k];
+            return (
+              <Card key={k} tone="low" className={`flex flex-col gap-gutter-sm ${arch?.phase.type === k ? "ring-2 ring-primary" : ""}`}>
+                <h3 className="font-display text-title-md text-on-surface">{a.emoji} {a.name}</h3>
+                <span className={`self-start rounded-full px-gutter-sm py-gutter-xs font-sans text-label-sm ${a.tone}`}>{a.rules}</span>
+                <p className="font-sans text-body-sm text-on-surface-variant">{a.legend}</p>
+              </Card>
+            );
+          })}
+        </div>
+        <p className={lab}>Repères symboliques issus de la tradition : ils ne reposent sur aucune base médicale établie, et la lune ne détermine pas la durée du cycle.</p>
+      </section>
+
+      {rows.length > 0 && (
+        <section className="flex flex-col gap-gutter-md">
+          <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <h2 className="font-display text-headline-md text-on-surface">Projections 2027 — cycles &amp; coïncidences lunaires</h2>
+            <span className={lab}>{rows.length} cycles · estimations indicatives (ovulation = fin de cycle − 14 j)</span>
+          </div>
+          <div className="overflow-x-auto rounded-md border border-outline-variant">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="bg-surface-container">
+                  {["Cycle", "Début des règles", "Ovulation est.", "Fenêtre fertile", "Coïncidence lunaire"].map((h) => <th key={h} scope="col" className={`px-gutter-sm py-gutter-sm ${lab}`}>{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={r.start} className={i % 2 ? "bg-surface-low" : "bg-surface-lowest"}>
+                    <td className={td}>#{i + 1}{!r.logged && <span className={`${lab} ml-gutter-xs`}>estimé</span>}</td>
+                    <td className={td}>{shortFr(r.start)} {moonOn(r.start).emoji}</td>
+                    <td className={td}>{shortFr(r.ov)} {moonOn(r.ov).emoji}</td>
+                    <td className={td}>{shortFr(r.f1)} – {shortFr(r.f2)}</td>
+                    <td className={td}><span className={`rounded-full px-gutter-sm py-gutter-xs font-sans text-label-sm ${ARCHETYPES[r.arch].tone}`}>{ARCHETYPES[r.arch].emoji} {ARCHETYPES[r.arch].name}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="flex flex-col gap-gutter-md">
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">

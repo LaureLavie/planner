@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Cycle & Lune" };
 export default function CyclePage() {
   return (
     <>
-      <PageTitle title="Suivi du cycle & de la lune" kicker="Bien-être 2027" badge="2027" />
+      <PageTitle title="Suivi du cycle selon la lune" kicker="Cycle Menstruel" badge="2027" />
       <CycleView />
     </>
   );
