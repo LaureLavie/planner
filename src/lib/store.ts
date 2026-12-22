@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
-import type { KeyDate } from "./types";
+import type { KeyDate, Quote } from "./types";
 import { markChanged, startSync } from "./sync";
 
 export interface Task {
@@ -78,6 +78,25 @@ export interface CycleData {
   dayNotes: Record<string, string>;
 }
 
+export interface Note {
+  id: string;
+  title: string;
+  body: string;
+  updated: string; // YYYY-MM-DD
+}
+export interface MoodItem {
+  id: string;
+  title: string;
+  detail: string;
+}
+/** Collection façon moodboard (sans image) : une vue d'ensemble d'éléments chacun détaillé. */
+export interface MoodCollection {
+  id: string;
+  title: string;
+  intro: string;
+  items: MoodItem[];
+}
+
 export interface PlannerState {
   ownerName: string;
   theme: "light" | "dark";
@@ -94,6 +113,11 @@ export interface PlannerState {
   events: KeyDate[];
   budgets: Record<string, BudgetData>;
   cycle: CycleData;
+  notes: Note[];
+  moodboards: MoodCollection[];
+  quoteEdits: Record<string, Quote | null>; // citations de la banque modifiées, ou supprimées (null)
+  myQuotes: Quote[];
+  notesMigrated: boolean;
 }
 
 // Même clé que la maquette HTML : les données déjà saisies restent compatibles.
@@ -156,16 +180,40 @@ const DEFAULT_STATE: PlannerState = {
   events: [],
   budgets: {},
   cycle: { starts: [], cycleLength: 28, periodLength: 5, dayNotes: {} },
+  notes: [],
+  moodboards: [],
+  quoteEdits: {},
+  myQuotes: [],
+  notesMigrated: false,
 };
 
 let cache: PlannerState | null = null;
 const listeners = new Set<() => void>();
 
+/** Reprend les anciennes « pages libres » et listes à cocher dans les nouvelles notes et collections. */
+function migrate(s: PlannerState): PlannerState {
+  if (s.notesMigrated) return s;
+  const titles: Record<string, string> = { livres: "Lectures 2027", rituels: "Rituels 2027" };
+  return {
+    ...s,
+    notesMigrated: true,
+    notes: [
+      ...s.notes,
+      ...Object.entries(s.freeNotes).filter(([, t]) => t.trim()).map(([k, t]) => ({ id: `p${k}`, title: t.split("\n")[0].slice(0, 40), body: t, updated: "" })),
+    ],
+    moodboards: [
+      ...s.moodboards,
+      ...Object.entries(s.collections).filter(([, v]) => v.length).map(([k, v]) => ({ id: k, title: titles[k] ?? k, intro: "", items: v.map((i) => ({ id: i.id, title: i.text, detail: "" })) })),
+    ],
+  };
+}
+
 function load(): PlannerState {
   if (!currentKey) return DEFAULT_STATE;
   try {
     const raw = window.localStorage.getItem(currentKey);
-    return { ...DEFAULT_STATE, ...(raw ? JSON.parse(raw) : {}) };
+    if (!raw) return { ...DEFAULT_STATE, notesMigrated: true };
+    return migrate({ ...DEFAULT_STATE, ...JSON.parse(raw) });
   } catch {
     return DEFAULT_STATE;
   }

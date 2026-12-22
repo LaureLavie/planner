@@ -12,6 +12,7 @@ const EMPTY = { priorities: ["", "", ""], goals: "", notes: "" };
 
 export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week; quote: Quote | null; monthSlug: string; monthName: string }) {
   const { state, update } = usePlanner();
+  const shown = quote ? (state.quoteEdits[quote.id] === undefined ? quote : state.quoteEdits[quote.id]) : null; // citation modifiée ou retirée dans Notes
   const wd = state.weekData[w.occurrence_id] ?? EMPTY;
   const grat = state.gratitude[w.occurrence_id] ?? ["", "", ""];
 
@@ -40,10 +41,10 @@ export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week;
               </Link>
             </span>
           </div>
-          {quote && (
+          {shown && (
             <blockquote className="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-sm">
-              <p className="font-display text-headline-md text-on-surface">« {quote.text} »</p>
-              <footer className="text-body-sm text-on-surface-variant">— {quote.auteur}</footer>
+              <p className="font-display text-headline-md text-on-surface">« {shown.text} »</p>
+              <footer className="text-body-sm text-on-surface-variant">— {shown.auteur}</footer>
             </blockquote>
           )}
         </Card>
