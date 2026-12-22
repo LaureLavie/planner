@@ -16,8 +16,8 @@ let queue: Promise<void> = Promise.resolve();
 const readMeta = (key: string): Meta => JSON.parse(localStorage.getItem(`${key}:meta`) ?? "{}");
 const writeMeta = (key: string, meta: Meta) => localStorage.setItem(`${key}:meta`, JSON.stringify(meta));
 
-async function run({ userId, key, onRemote }: Target) {
-  if (!neon) return;
+async function run({ userId, key, onRemote }: Target, force = false): Promise<"pushed" | "pulled" | "uptodate"> {
+  if (!neon) return "uptodate";
   const { data: row, error } = await neon.from("planner_state").select("data,updated_at").eq("user_id", userId).maybeSingle();
   if (error) throw error;
 
@@ -32,22 +32,38 @@ async function run({ userId, key, onRemote }: Target) {
     localStorage.setItem(key, JSON.stringify(row.data));
     writeMeta(key, { syncedAt: remoteAt });
     onRemote();
-  } else if (local && (meta.dirty || !row)) {
+    return "pulled";
+  } else if (local && (meta.dirty || !row || force)) {
     if (row && moved) localStorage.setItem(`${key}:sauvegarde`, JSON.stringify(row.data));
     const now = new Date();
+    // .select() relit la ligne écrite : c'est la preuve que la base l'a bien enregistrée.
     const res = await neon
       .from("planner_state")
-      .upsert({ user_id: userId, data: JSON.parse(local), updated_at: now.toISOString() }, { onConflict: "user_id" });
+      .upsert({ user_id: userId, data: JSON.parse(local), updated_at: now.toISOString() }, { onConflict: "user_id" })
+      .select("updated_at")
+      .single();
     if (res.error) throw res.error;
     const latest = readMeta(key);
-    writeMeta(key, { syncedAt: now.getTime(), changedAt: latest.changedAt, dirty: latest.changedAt !== meta.changedAt });
+    writeMeta(key, { syncedAt: Date.parse(res.data.updated_at), changedAt: latest.changedAt, dirty: latest.changedAt !== meta.changedAt });
+    return "pushed";
   }
+  return "uptodate";
 }
 
 /** Une seule synchronisation à la fois. */
 export function syncNow() {
   const t = target;
-  if (t) queue = queue.then(() => run(t)).catch((e) => console.warn("Synchronisation impossible :", e));
+  if (t) queue = queue.then(async () => void (await run(t))).catch((e) => console.warn("Synchronisation impossible :", e));
+}
+
+/** Bouton « Sauvegarder » : envoie tout dans la base du compte et attend la confirmation (rejette en cas d'échec). */
+export function saveToAccount(): Promise<"pushed" | "pulled" | "uptodate"> {
+  const t = target;
+  if (!t || !neon) return Promise.reject(new Error("no-account"));
+  clearTimeout(timer);
+  const job = queue.then(() => run(t, true));
+  queue = job.then(() => undefined, () => undefined);
+  return job;
 }
 
 export function startSync(next: Target | null) {

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
 import type { KeyDate } from "./types";
-import { markChanged, startSync, syncNow } from "./sync";
+import { markChanged, startSync } from "./sync";
 
 export interface Task {
   text: string;
@@ -232,7 +232,6 @@ export function saveNow(): { ok: boolean; time: string; chars: number } {
     if (!currentKey) return { ok: false, time, chars: 0 };
     const json = JSON.stringify(getSnapshot());
     window.localStorage.setItem(currentKey, json);
-    syncNow();
     return { ok: window.localStorage.getItem(currentKey) === json, time, chars: json.length };
   } catch {
     return { ok: false, time, chars: 0 };

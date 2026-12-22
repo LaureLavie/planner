@@ -6,7 +6,7 @@ import {
   BookOpen,
   CalendarDays,
   CalendarRange,
-  Download,
+  CloudUpload,
   LayoutGrid,
   LogOut,
   UserRound,
@@ -27,7 +27,8 @@ import {
 } from "lucide-react";
 import { months, planner, weekToSlug, weeks, currentWeekSlug } from "@/lib/planner";
 import { useAuth } from "./AuthProvider";
-import { THEME_KEY, exportState, saveNow, usePlanner } from "@/lib/store";
+import { THEME_KEY, saveNow, usePlanner } from "@/lib/store";
+import { saveToAccount } from "@/lib/sync";
 
 interface NavItem {
   key: string;
@@ -44,6 +45,7 @@ export function Sidebar() {
   const [monthHref, setMonthHref] = useState(`/mois/${months[0].slug}/`);
   const { state, update } = usePlanner();
   const { user, signOut } = useAuth();
+  const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   // « Aujourd'hui » n'est connu que côté navigateur
@@ -93,20 +95,24 @@ export function Sidebar() {
   ];
 
 
-  // Enregistre tout ce qui est écrit, vérifie la relecture, puis télécharge aussi une copie JSON.
-  const onSave = () => {
-    const r = saveNow();
-    if (r.ok) {
-      const blob = new Blob([exportState()], { type: "application/json" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "planner-2027.json";
-      link.click();
-      URL.revokeObjectURL(link.href);
-      setSaveMsg({ ok: true, text: `Enregistré à ${r.time}` });
+  // Enregistre tout dans la base de ton compte (Neon) et n'affiche « Enregistré » qu'une fois la base confirmée.
+  const onSave = async () => {
+    setSaving(true);
+    const r = saveNow(); // copie locale de sécurité
+    let msg: { ok: boolean; text: string };
+    if (!r.ok) {
+      msg = { ok: false, text: "Échec : ce navigateur bloque l'enregistrement (navigation privée ?)" };
     } else {
-      setSaveMsg({ ok: false, text: "Échec : ce navigateur bloque l'enregistrement (navigation privée ?)" });
+      try {
+        const status = await saveToAccount();
+        msg = { ok: true, text: status === "pulled" ? "Une version plus récente de ton compte a été chargée" : `Enregistré dans ton compte à ${r.time}` };
+      } catch (e) {
+        const offline = e instanceof Error && e.message === "no-account";
+        msg = { ok: false, text: offline ? "Connecte-toi pour enregistrer dans ton compte." : "Échec : ton compte est injoignable. Tes saisies restent dans ce navigateur et partiront dès que possible." };
+      }
     }
+    setSaving(false);
+    setSaveMsg(msg);
     window.setTimeout(() => setSaveMsg(null), 6000);
   };
 
@@ -225,9 +231,10 @@ export function Sidebar() {
             <button
               type="button"
               onClick={onSave}
-              className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container"
+              disabled={saving}
+              className="flex flex-1 items-center justify-center gap-gutter-xs rounded-cell border border-outline-variant bg-surface-lowest px-gutter-sm py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-container disabled:opacity-60"
             >
-              <Download size={14} /> Sauvegarder
+              <CloudUpload size={14} /> {saving ? "Enregistrement…" : "Sauvegarder"}
             </button>
             <button
               type="button"
