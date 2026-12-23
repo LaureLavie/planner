@@ -75,7 +75,7 @@ export function Sidebar() {
       title: "Carnet",
       links: [
         { key: "cover", href: "/couverture/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
-        { key: "year", href: "/", label: "Agenda 2027", icon: LayoutGrid, match: (p) => p === "/" },
+        { key: "year", href: "/", label: "Agenda", icon: LayoutGrid, match: (p) => p === "/" },
         { key: "month", href: monthHref, label: "Mois", icon: CalendarDays, match: (p) => p.startsWith("/mois") && !p.includes("/budget") },
         { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
         { key: "dates", href: "/dates/", label: "Évènements", icon: CalendarHeart, match: (p) => p.startsWith("/dates") },

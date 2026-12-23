@@ -7,7 +7,7 @@ export default function YearPage() {
   const { year_overview: yo, cover } = planner;
   return (
     <>
-      <PageTitle title="Agenda 2027" kicker="Carnet" badge="2027" />
+      <PageTitle title="Planner" kicker="Carnet" badge="2027" />
 
       <section className="grid items-center gap-gutter-xl lg:grid-cols-12">
         <div className="flex flex-col gap-gutter-md lg:col-span-7">
