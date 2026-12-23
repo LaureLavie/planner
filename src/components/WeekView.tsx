@@ -42,9 +42,7 @@ export function WeekView({ week: w, quote, monthSlug, monthName }: { week: Week;
               <span className="tabular font-sans text-title-md text-on-surface">{w.plage}</span>
             </div>
             <span className="flex items-center gap-gutter-sm">
-              <span className="font-sans text-label-sm text-on-surface-variant">
-                {w.chevauchement ? `Semaine chevauchante · ${w.role_occurrence}` : "Semaine complète"}
-              </span>
+              
               <Link href={`/mois/${monthSlug}/`} className="font-sans text-label-sm text-primary underline-offset-2 hover:underline">
                 ← {monthName}
               </Link>

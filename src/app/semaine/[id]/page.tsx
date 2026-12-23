@@ -5,13 +5,13 @@ import { PageTitle, PrevNext } from "@/components/ui";
 import { getMonthByYm, getQuote, getWeekBySlug, weekIndex, weekToSlug, weeks } from "@/lib/planner";
 
 export function generateStaticParams() {
-  return weeks.map((w) => ({ id: weekToSlug(w.occurrence_id) }));
+  return weeks.map((s) => ({ id: weekToSlug(s.occurrence_id) }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const w = getWeekBySlug(id);
-  return { title: w ? `Semaine ${w.label}` : "Semaine" };
+  const s = getWeekBySlug(id);
+  return { title: s ? `Semaine ${s.label}` : "Semaine" };
 }
 
 export default async function WeekPage({ params }: { params: Promise<{ id: string }> }) {
