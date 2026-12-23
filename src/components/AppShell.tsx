@@ -1,15 +1,17 @@
 "use client";
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { Moon } from "lucide-react";
 import { useAuth } from "./AuthProvider";
+import { LoginPrompt } from "./LoginPrompt";
 import { Sidebar } from "./Sidebar";
 import { AUTH_ROUTES, normalizePath } from "@/lib/auth";
 
 /**
  * Garde de l'application :
- *  - non connectée → seules les pages de connexion / inscription / mot de passe sont visibles ;
- *  - connectée → le planner s'affiche (et les pages de connexion renvoient vers l'agenda).
+ *  - non connectée → le planner est consultable en lecture seule (toute modification demande un compte) ;
+ *  - connectée → le planner s'affiche en entier (et les pages de connexion renvoient vers l'accueil).
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { status } = useAuth();
@@ -18,7 +20,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const onAuthRoute = AUTH_ROUTES.includes(path);
 
   useEffect(() => {
-    if (status === "anon" && !onAuthRoute) router.replace("/connexion/");
     if (status === "authed" && onAuthRoute && path !== "/reinitialiser-mot-de-passe") router.replace("/");
   }, [status, onAuthRoute, path, router]);
 
@@ -34,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
 
-  if (status === "loading" || (status === "anon" && !onAuthRoute) || (status === "authed" && onAuthRoute && path !== "/reinitialiser-mot-de-passe")) {
+  if (status === "loading" || (status === "authed" && onAuthRoute && path !== "/reinitialiser-mot-de-passe")) {
     return (
       <Centered>
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary">
@@ -55,8 +56,20 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col lg:flex-row">
       <Sidebar />
       <main className="min-w-0 flex-1 p-gutter-md lg:p-gutter-xl">
-        <div className="page-enter mx-auto flex max-w-[1200px] flex-col gap-gutter-lg">{children}</div>
+        <div className="page-enter mx-auto flex max-w-[1200px] flex-col gap-gutter-lg">
+          {status === "anon" && (
+            <div data-no-print className="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md border border-outline-variant bg-surface-container p-gutter-sm">
+              <p className="font-sans text-body-sm text-on-surface">Mode lecture : tu peux parcourir le planner. Pour y écrire, connecte-toi.</p>
+              <span className="flex gap-gutter-xs">
+                <Link href="/connexion/" className="rounded-cell bg-primary px-gutter-md py-gutter-xs font-sans text-label-sm text-on-primary hover:bg-primary-container">Se connecter</Link>
+                <Link href="/inscription/" className="rounded-cell border border-outline-variant px-gutter-md py-gutter-xs font-sans text-label-sm text-on-surface hover:bg-surface-lowest">Créer un compte</Link>
+              </span>
+            </div>
+          )}
+          {children}
+        </div>
       </main>
+      <LoginPrompt />
     </div>
   );
 }

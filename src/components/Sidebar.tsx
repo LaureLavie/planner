@@ -74,8 +74,8 @@ export function Sidebar() {
     {
       title: "Carnet",
       links: [
-        { key: "cover", href: "/couverture/", label: "Accueil", icon: BookOpen, match: (p) => p.startsWith("/couverture") },
-        { key: "year", href: "/", label: "Agenda", icon: LayoutGrid, match: (p) => p === "/" },
+        { key: "cover", href: "/", label: "Accueil", icon: BookOpen, match: (p) => p === "/" },
+        { key: "year", href: "/annee/", label: "Année", icon: LayoutGrid, match: (p) => p.startsWith("/annee") },
         { key: "month", href: monthHref, label: "Mois", icon: CalendarDays, match: (p) => p.startsWith("/mois") && !p.includes("/budget") },
         { key: "week", href: weekHref, label: "Semaine", icon: CalendarRange, match: (p) => p.startsWith("/semaine") },
         { key: "dates", href: "/dates/", label: "Évènements", icon: CalendarHeart, match: (p) => p.startsWith("/dates") },
@@ -86,7 +86,7 @@ export function Sidebar() {
       title: "Au fil de la lune",
       links: [
         { key: "moon", href: "/lune/", label: "Phases lunaires", icon: MoonStar, match: (p) => p === "/lune/" || p === "/lune" },
-        { key: "cycle", href: "/cycle/", label: "Suivi des cycles mentruels", icon: Droplets, match: (p) => p.startsWith("/cycle") },
+        { key: "cycle", href: "/cycle/", label: "Suivi des cycles menstruels", icon: Droplets, match: (p) => p.startsWith("/cycle") },
         { key: "projects", href: "/projects/", label: "Mes Projets", icon: FolderKanban, match: (p) => p.startsWith("/projects") },
         { key: "notes", href: "/notes/", label: "Notes & Collections", icon: NotebookPen, match: (p) => p.startsWith("/notes") },
         { key: "journal", href: "/journal/", label: "Journal & Gratitude", icon: PenLine, match: (p) => p.startsWith("/journal") },
@@ -97,6 +97,11 @@ export function Sidebar() {
 
   // Enregistre tout dans la base de ton compte (Neon) et n'affiche « Enregistré » qu'une fois la base confirmée.
   const onSave = async () => {
+    if (!user) {
+      setSaveMsg({ ok: false, text: "Connecte-toi pour enregistrer dans ton compte." });
+      window.setTimeout(() => setSaveMsg(null), 6000);
+      return;
+    }
     setSaving(true);
     const r = saveNow(); // copie locale de sécurité
     let msg: { ok: boolean; text: string };
@@ -161,6 +166,7 @@ export function Sidebar() {
         </div>
       </div>
       
+        {user ? (
         <div className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm" data-no-print>
           <div className="flex items-center gap-gutter-sm">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
@@ -179,6 +185,13 @@ export function Sidebar() {
             <LogOut size={14} /> Se déconnecter
           </button>
         </div>
+        ) : (
+        <div className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-lowest p-gutter-sm" data-no-print>
+          <p className="font-sans text-body-sm text-on-surface-variant">Mode lecture : connecte-toi pour utiliser le planner.</p>
+          <Link href="/connexion/" className="rounded-cell bg-primary px-gutter-sm py-gutter-xs text-center font-sans text-label-sm text-on-primary hover:bg-primary-container">Se connecter</Link>
+          <Link href="/inscription/" className="rounded-cell border border-outline-variant px-gutter-sm py-gutter-xs text-center font-sans text-label-sm text-on-surface hover:bg-surface-container">Créer un compte</Link>
+        </div>
+        )}
 
       <nav aria-label="Navigation du planner" className={`${open ? "flex" : "hidden"} mt-gutter-lg flex-col gap-gutter-lg lg:flex`}>
         {items.map((group) => (

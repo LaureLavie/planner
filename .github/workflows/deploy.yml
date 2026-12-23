@@ -36,7 +36,6 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: "/planner"
           NEXT_PUBLIC_NEON_AUTH_URL: ${{ vars.NEXT_PUBLIC_NEON_AUTH_URL }}
           NEXT_PUBLIC_NEON_DATA_API_URL: ${{ vars.NEXT_PUBLIC_NEON_DATA_API_URL }}
-          NEXT_PUBLIC_ALLOW_SIGNUP: ${{ vars.ALLOW_SIGNUP }}
         run: npm run build
 
       - name: Upload Pages artifact

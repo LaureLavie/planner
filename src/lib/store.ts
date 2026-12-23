@@ -300,12 +300,21 @@ function commit(next: PlannerState) {
   listeners.forEach((l) => l());
 }
 
+/** Événement émis quand une personne non connectée tente de modifier une donnée. */
+export const LOGIN_REQUIRED = "planner:login-required";
+
 /** Hook principal : `const { state, update } = usePlanner()` */
 export function usePlanner() {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const update = useCallback((fn: (draft: PlannerState) => void) => {
-    const draft = structuredClone(getSnapshot());
+    const before = getSnapshot();
+    const draft = structuredClone(before);
     fn(draft);
+    // Sans compte, le planner est en lecture seule (seul le thème clair/sombre reste réglable).
+    if (!currentKey && JSON.stringify({ ...draft, theme: before.theme }) !== JSON.stringify(before)) {
+      window.dispatchEvent(new Event(LOGIN_REQUIRED));
+      return;
+    }
     commit(draft);
   }, []);
   return { state, update };
