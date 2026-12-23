@@ -51,7 +51,7 @@ export default function YearPage() {
             );
           })}
         </div>
-        <p className="font-sans text-label-sm text-on-surface-variant">Une semaine à cheval sur deux saisons est comptée dans chacune.</p>
+        
       </section>
 
       <section className="flex flex-col gap-gutter-md">
