@@ -230,7 +230,7 @@ export function MonthView({ month: m, weeks }: { month: Month; weeks: { occurren
             <Card className="flex flex-col gap-gutter-sm !p-gutter-md">
               <h4 className="font-sans text-title-md text-on-surface">Rappels & dates clés</h4>
               {m.month_page.rappels_dates_cles.length === 0 ? (
-                <p className="text-body-sm text-on-surface-variant">Aucun jour férié ou événement majeur ce mois-ci.</p>
+                <p className="text-body-sm text-on-surface-variant">Aucun jour férié ou évènement majeur ce mois-ci.</p>
               ) : (
                 m.month_page.rappels_dates_cles.map((r) => (
                   <div key={r.date} className="flex items-start justify-between gap-gutter-sm border-b border-outline-variant py-gutter-xs last:border-b-0">

@@ -14,22 +14,24 @@ Ajoute tes illustrations dans `public/images/` (voir `public/images/LISEZMOI.txt
 
 ## Structure
 
-| Route | Contenu |
-|---|---|
-| `/` | Vue annuelle : saisons, 12 mois, fériés, repères astronomiques |
-| `/couverture/` | **Accueil** : boutons « Voir mon Agenda » et « Mes Projets » |
-| `/mois/[slug]/` | Grille ISO du mois, phases de lune, objectifs, garde illustrée |
-| `/semaine/[id]/` | Top 3, 7 jours avec tâches, gratitudes, citation (61 semaines) |
-| `/notes/` | Index, 6 pages libres, collections |
-| `/lune/` | Suivi des phases, intentions de pleine lune |
-| `/projects/` | **Mes Projets** (pages 95–98) : objectif, 10 étapes, ressources, bilan |
-| `/mois/[slug]/budget/` | **Budget mensuel** aux couleurs du mois + bouton vers ta Google Sheet |
-| `/dates/` | **Dates clés & rappels** : anniversaires, rendez-vous, rappels |
-| `/journal/` | Journal quotidien (météo intérieure, gratitudes, bilan du soir) |
+| Route | Page | Contenu |
+|---|---|---|
+| `/` | **Accueil** | Présentation et 4 cartes illustrées : cycles menstruels, journal, année, budget |
+| `/annee/` | **Année** | Saisons (jours et semaines), 12 mois, fériés, repères astronomiques |
+| `/mois/[slug]/` | **Mois** | Grille ISO du mois, phases de lune, dates clés, objectifs et notes |
+| `/semaine/[id]/` | **Semaine** | Priorités, 7 jours avec tâches, bilan et gratitudes, citation |
+| `/mois/[slug]/budget/` | **Budget du mois** | Budget mensuel aux couleurs du mois + bouton vers ta Google Sheet |
+| `/evenements/` | **Évènements** | Anniversaires, rendez-vous, rappels : les 12 mois sur une page |
+| `/phases-lunaires/` | **Phases lunaires** | Suivi des phases, intentions de pleine lune |
+| `/cycles-menstruels/` | **Suivi des cycles menstruels** | Dates des règles, coïncidence avec la lune, projections 2027 |
+| `/projets/` | **Mes Projets** | Projets libres : objectifs, étapes datées, ressources, bilan |
+| `/notes/` | **Notes & Collections** | Citations, notes, collections façon moodboard |
+| `/journal/` | **Journal & Gratitude** | Une page par jour : météo intérieure, intention, gratitudes, bilan |
+
+Les anciennes adresses (`/couverture/`, `/dates/`, `/projects/`, `/lune/`, `/cycle/`) renvoient automatiquement vers les nouvelles.
 
 - Les données du calendrier viennent de `src/data/planner-2027.json` (lu au build).
-- Tes saisies sont enregistrées dans le navigateur (`localStorage`, clé `planner_2027_au_fil_de_la_lune_v1`).
-  Le bouton **Sauvegarder** force l'enregistrement, le vérifie et télécharge une copie JSON. Le bouton **Exporter** ouvre l'impression : choisis « Enregistrer au format PDF ».
+- Sans compte, le planner se parcourt en lecture seule. Avec un compte, tes saisies sont enregistrées dans ton navigateur puis envoyées dans ta base Neon (table `planner_state`) ; le bouton **Sauvegarder** force l'envoi et attend la confirmation. Le bouton **Exporter** ouvre l'impression : choisis « Enregistrer au format PDF ».
 
 ## Déployer sur GitHub Pages
 

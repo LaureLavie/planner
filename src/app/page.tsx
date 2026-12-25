@@ -36,7 +36,7 @@ export default function HomePage() {
             <h2 className="font-display text-headline-md text-on-surface">Mes Projets</h2>
             <p className="text-body-sm text-on-surface-variant">Retrouve tous tes projets au même endroit.</p>
           </div>
-          <Link href="/projects/" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
+          <Link href="/projets/" className="rounded-cell bg-primary px-gutter-md py-gutter-sm font-sans text-label-lg text-on-primary hover:bg-primary-container">
             Mes Projets
           </Link>
         </Card>

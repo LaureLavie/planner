@@ -15,10 +15,10 @@ export function HomeCards() {
   }, []);
 
   const cards = [
-    { title: "Cycle & Lune", text: "Date tes règles et observe leur coïncidence avec les phases de la lune.", cta: "Ouvrir le cycle", href: "/cycle/", img: "/images/accueil-cycle-lune.jpg" },
-    { title: "Journal", text: "Ton journal du jour et tes gratitudes, au fil des semaines.", cta: "Écrire au journal", href: "/journal/", img: "/images/accueil-journal.jpg" },
+    { title: "Suivi des cycles menstruels", text: "Date tes règles et observe leur coïncidence avec les phases de la lune.", cta: "Ouvrir le suivi", href: "/cycles-menstruels/", img: "/images/accueil-cycle-lune.jpg" },
+    { title: "Journal & Gratitude", text: "Ton journal du jour et tes gratitudes, au fil des semaines.", cta: "Écrire au journal", href: "/journal/", img: "/images/accueil-journal.jpg" },
     { title: "Année", text: "La vue d'ensemble de ton année 2027, des mois aux semaines.", cta: "Voir mon année", href: "/annee/", img: "/images/accueil-agenda.jpg" },
-    { title: "Budget", text: "Revenus, dépenses variables, charges fixes et crédits du mois.", cta: "Gérer mon budget", href: `/mois/${month}/budget/`, img: "/images/accueil-budget.jpg" },
+    { title: "Budget du mois", text: "Revenus, dépenses variables, charges fixes et crédits du mois.", cta: "Gérer mon budget", href: `/mois/${month}/budget/`, img: "/images/accueil-budget.jpg" },
   ];
 
   return (

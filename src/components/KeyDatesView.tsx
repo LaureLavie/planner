@@ -36,7 +36,7 @@ export function KeyDatesView() {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setDlg({})} className={primary}><Plus size={16} /> Nouvel événement</button>
+        <button type="button" onClick={() => setDlg({})} className={primary}><Plus size={16} /> Nouvel évènement</button>
       </div>
 
       <div className="grid gap-gutter-lg lg:grid-cols-2 2xl:grid-cols-3">
@@ -51,7 +51,7 @@ export function KeyDatesView() {
               <div className="flex min-w-0 flex-col gap-gutter-xs">
                 <header className="flex items-center justify-between gap-gutter-xs">
                   <Link href={`/mois/${m.slug}/`} className="font-display text-headline-md text-on-surface hover:underline">{m.nom}</Link>
-                  <button type="button" aria-label={`Ajouter un événement en ${m.nom}`} onClick={() => setDlg({ date: `${m.ym}-01` })} className={iconBtn}><Plus size={18} /></button>
+                  <button type="button" aria-label={`Ajouter un évènement en ${m.nom}`} onClick={() => setDlg({ date: `${m.ym}-01` })} className={iconBtn}><Plus size={18} /></button>
                 </header>
                 {items.length === 0 && <p className={lab}>Rien de prévu ce mois-ci.</p>}
                 {items.map((e) => {
@@ -111,7 +111,7 @@ export function EventDialog({ initial, onClose }: { initial: Partial<KeyDate>; o
     onClose();
   };
   const remove = () => {
-    if (!window.confirm("Supprimer cet événement ?")) return;
+    if (!window.confirm("Supprimer cet évènement ?")) return;
     update((s) => void (s.events = s.events.filter((x) => x.id !== initial.id)));
     onClose();
   };
@@ -120,7 +120,7 @@ export function EventDialog({ initial, onClose }: { initial: Partial<KeyDate>; o
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-gutter-md" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <form role="dialog" aria-modal="true" aria-labelledby="ev-heading" onSubmit={save} className="flex max-h-full w-full max-w-lg flex-col gap-gutter-md overflow-y-auto rounded-lg border border-outline-variant bg-surface-lowest p-gutter-lg shadow-xl">
         <div className="flex items-center justify-between">
-          <h2 id="ev-heading" className="font-display text-headline-md text-on-surface">{initial.id ? "Modifier l'événement" : "Nouvel événement"}</h2>
+          <h2 id="ev-heading" className="font-display text-headline-md text-on-surface">{initial.id ? "Modifier l'évènement" : "Nouvel évènement"}</h2>
           <button type="button" aria-label="Fermer" onClick={onClose} className={iconBtn}><X size={18} /></button>
         </div>
         <div className="grid gap-gutter-sm sm:grid-cols-2">

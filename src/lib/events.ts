@@ -7,7 +7,7 @@ export const KIND_LABEL: Record<EventKind, string> = {
   rappel: "Rappel",
 };
 
-/** Événements d'un jour donné (les « chaque année » reviennent à la même date MM-JJ). */
+/** Évènements d'un jour donné (les « chaque année » reviennent à la même date MM-JJ). */
 export function eventsOn(events: KeyDate[], date: string): KeyDate[] {
   return events
     .filter((e) => e.date === date || (e.yearly && e.date.slice(5) === date.slice(5)))

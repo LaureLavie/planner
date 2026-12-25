@@ -1,10 +1,5 @@
-"use client";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { Redirect } from "@/components/Redirect";
 
-/** Ancienne adresse de l'accueil : renvoie vers la nouvelle (les favoris restent valables). */
-export default function OldCoverPage() {
-  const router = useRouter();
-  useEffect(() => router.replace("/"), [router]);
-  return null;
+export default function OldCouverturePage() {
+  return <Redirect to="/" />;
 }

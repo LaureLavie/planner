@@ -300,7 +300,7 @@ function commit(next: PlannerState) {
   listeners.forEach((l) => l());
 }
 
-/** Événement émis quand une personne non connectée tente de modifier une donnée. */
+/** Évènement émis quand une personne non connectée tente de modifier une donnée. */
 export const LOGIN_REQUIRED = "planner:login-required";
 
 /** Hook principal : `const { state, update } = usePlanner()` */
