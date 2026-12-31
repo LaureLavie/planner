@@ -37,7 +37,7 @@ export function BudgetView({ month: m, prev, next }: { month: MonthInfo; prev: {
     });
 
   const tRevenus = total(b.revenus);
-  const tDepenses = total(b.variables) + total(b.fixes) + total(b.credits);
+  const tDepenses = total(b.variables) + total(b.fixes) + total(b.epargne);
   const reste = tRevenus - tDepenses;
   const spentPct = tRevenus > 0 ? Math.min(100, Math.round((tDepenses / tRevenus) * 100)) : tDepenses > 0 ? 100 : 0;
 
@@ -104,7 +104,7 @@ export function BudgetView({ month: m, prev, next }: { month: MonthInfo; prev: {
         </div>
         <div className="flex min-w-0 flex-col gap-gutter-md">
           {table("fixes", "Charges Fixes")}
-          {table("credits", "Crédits / Dettes")}
+          {table("epargne", "Épargne")}
         </div>
       </section>
 

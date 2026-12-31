@@ -53,17 +53,17 @@ export interface BudgetData {
   revenus: BudgetRow[];
   variables: BudgetRow[];
   fixes: BudgetRow[];
-  credits: BudgetRow[];
+  epargne: BudgetRow[];
   notes: string;
 }
-export type BudgetKey = "revenus" | "variables" | "fixes" | "credits";
+export type BudgetKey = "revenus" | "variables" | "fixes" | "epargne";
 
 const blankRows = (n: number): BudgetRow[] => Array.from({ length: n }, () => ({ date: "", label: "", amount: "" }));
 export const emptyBudget = (): BudgetData => ({
   revenus: blankRows(5),
   variables: blankRows(12),
   fixes: blankRows(10),
-  credits: blankRows(5),
+  epargne: blankRows(5),
   notes: "",
 });
 export const blankBudgetRow = (): BudgetRow => ({ date: "", label: "", amount: "" });
