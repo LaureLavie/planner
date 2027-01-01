@@ -156,6 +156,19 @@ function Collections() {
   const create = () => { const id = uid(); update((s) => void s.moodboards.unshift({ id, title: "", intro: "", items: [{ id: uid(), title: "", detail: "" }] })); setOpenId(id); };
   const remove = (id: string) => update((s) => void (s.moodboards = s.moodboards.filter((c) => c.id !== id)));
 
+  // Ajoute une collection depuis un fichier .json gardé sur l'appareil (rien ne passe par le dépôt).
+  const importFile = async (file?: File) => {
+    if (!file) return;
+    try {
+      const c = JSON.parse(await file.text());
+      if (typeof c.title !== "string" || !Array.isArray(c.items)) throw new Error("format");
+      const items = c.items.map((it: { title?: unknown; detail?: unknown }) => ({ id: uid(), title: String(it.title ?? ""), detail: String(it.detail ?? "") }));
+      update((s) => void s.moodboards.unshift({ id: uid(), title: c.title, intro: String(c.intro ?? ""), items }));
+    } catch {
+      window.alert("Ce fichier n'est pas une collection lisible.");
+    }
+  };
+
   if (col)
     return (
       <Card className="flex flex-col gap-gutter-md">
@@ -183,6 +196,10 @@ function Collections() {
   return (
     <>
       <Head title="Mes collections" action={<button type="button" onClick={create} className={primary}><Plus size={16} /> Nouvelle collection</button>} />
+      <label className={`${ghost} cursor-pointer self-start`}>
+        Importer une collection
+        <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
+      </label>
       <div className="columns-1 gap-gutter-lg lg:columns-2">
         {state.moodboards.map((c) => (
           <Card key={c.id} className="mb-gutter-lg flex break-inside-avoid flex-col gap-gutter-md">
